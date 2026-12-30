@@ -744,6 +744,26 @@ EXTRA_CITY_CONFIGS = [
         },
         "sources_heading": "Sources of the Austin Metro data",
     },
+    {
+        "id": "houston",
+        "name_ar": "هيوستن-غالفستون",
+        "name_en": "Houston-Galveston",
+        "country_ar": "الولايات المتحدة",
+        "country_en": "United States",
+        "period": "2023",
+        "center": [-95.35, 29.8], "zoom": 8.2,
+        "boundaries": "districts.geojson",
+        "owner_map": {
+            "OWNER_NATIONAL_STATISTICS": "us_census_bureau",
+            "OWNER_MUNICIPAL_PLANNING": "hgac",
+            "OWNER_TRANSPORT_AUTHORITY": "metro_houston",
+            "OWNER_ENVIRONMENT_AUTHORITY": "tceq",
+            "OWNER_WATER_UTILITY": "houston_public_works",
+            "OWNER_WASTE_AUTHORITY": "city_of_houston",
+            "OWNER_SERVICE_DELIVERY_UNIT": "city_of_houston",
+        },
+        "sources_heading": "Sources of the Houston-Galveston data",
+    },
 ]
 
 
