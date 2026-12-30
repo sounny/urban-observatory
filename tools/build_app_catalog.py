@@ -607,6 +607,56 @@ def load_strasbourg_kehl_districts():
     return areas, rows
 
 
+def load_districts(city_id, filename="districts.geojson"):
+    """Districts (areas) + per-district values for a city whose fetch script writes
+    city_workspaces/<id>/spatial/boundaries/<filename> and district_values.csv in the
+    Strasbourg-Kehl shapes (tools/fetch_us_metro.py, tools/fetch_marrakech.py).
+    Also copies the boundaries next to the seed so the app can load them on demand."""
+    geo_path = ROOT / "city_workspaces" / city_id / "spatial" / "boundaries" / filename
+    if not geo_path.exists():
+        raise SystemExit(f"{city_id} boundaries are missing. Run its fetch script first.")
+    geo = json.loads(geo_path.read_text(encoding="utf-8"))
+    areas = [
+        {
+            "id": f["properties"]["id"],
+            "level": "district",
+            "parent": "city",
+            "name_ar": f["properties"]["name_ar"],
+            "name_en": f["properties"]["name_en"],
+            "borough_ar": f["properties"]["borough_ar"],
+            "borough_en": f["properties"]["borough_en"],
+        }
+        for f in geo["features"]
+    ]
+    out = OUT_DIR / "cities" / city_id
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "areas.geojson").write_text(json.dumps(geo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    rows = load_csv(f"city_workspaces/{city_id}/spatial/district_values.csv")
+    return areas, rows
+
+
+def aggregate_district_rows(district_rows):
+    """City-wide value rows (submission-CSV shape) from district rows, for the cities
+    built by build_extra_city: sums per variable, quality the worst of the inputs,
+    as in Amsterdam."""
+    rank = {"validated": 0, "estimated": 1, "pending": 2}
+    by_var = {}
+    for r in district_rows:
+        by_var.setdefault(r["variable_id"], []).append(r)
+    rows = []
+    for vid, rs in by_var.items():
+        value = sum(float(r["value"]) for r in rs)
+        quality = max((r["quality_status"] for r in rs), key=lambda q: rank.get(q, 3))
+        rows.append({
+            "variable_id": vid,
+            "value": str(round(value, 4)),
+            "quality_status": quality,
+            "source": f"Sum of {len(rs)} districts (Urban Observatory)",
+            "last_updated": f"{rs[0]['period']}-12-31",
+        })
+    return rows
+
+
 def aggregate_strasbourg_kehl_rows(district_rows):
     """City-wide value rows (submission-CSV shape) from the Strasbourg-Kehl district rows:
     sums per variable, with a source string that says which banks the period covers
@@ -666,6 +716,106 @@ def aggregate_city_rows(district_rows):
             "last_updated": f"{rs[0]['period']}-12-31",
         })
     return rows
+
+
+# Cities added after Strasbourg-Kehl, in the owner's queue order. Each entry is
+# built by build_extra_city from its workspace (boundaries + district_values.csv
+# written by its fetch script, an agency registry and a sources registry in the
+# Strasbourg-Kehl shapes). Amsterdam and Strasbourg-Kehl keep their own branches
+# above and below; nothing here changes their output.
+EXTRA_CITY_CONFIGS = [
+    {
+        "id": "austin",
+        "name_ar": "منطقة أوستن الحضرية",
+        "name_en": "Austin Metro",
+        "country_ar": "الولايات المتحدة",
+        "country_en": "United States",
+        "period": "2023",
+        "center": [-97.743, 30.267], "zoom": 9.2,
+        "boundaries": "districts.geojson",
+        "owner_map": {
+            "OWNER_NATIONAL_STATISTICS": "us_census_bureau",
+            "OWNER_MUNICIPAL_PLANNING": "campo",
+            "OWNER_TRANSPORT_AUTHORITY": "capmetro",
+            "OWNER_ENVIRONMENT_AUTHORITY": "tceq",
+            "OWNER_WATER_UTILITY": "austin_water",
+            "OWNER_WASTE_AUTHORITY": "city_of_austin",
+            "OWNER_SERVICE_DELIVERY_UNIT": "city_of_austin",
+        },
+        "sources_heading": "Sources of the Austin Metro data",
+    },
+]
+
+
+def build_extra_city(cfg, starter_ids, indicators_by_id, variables, owners):
+    """One config-driven city: agencies from its workspace registry, owner map
+    with a first-agency fallback, city rows as district sums, the base period
+    plus one period_slice per extra period, districts attached with values."""
+    registry = load_json(f"city_workspaces/{cfg['id']}/organizations/agency_registry.json")["agencies"]
+    agencies = [
+        {
+            "id": a["agency_id"],
+            "owner_id": "",
+            "name_ar": a["name_ar"],
+            "name_en": a["name_en"],
+            "type": a.get("agency_type", "municipality"),
+            "contact_name": "",
+            "contact_email": "",
+        }
+        for a in registry
+    ]
+    known_ids = {a["id"] for a in agencies}
+    fallback = agencies[0]["id"]
+    owner_map = {k: (v if v in known_ids else fallback) for k, v in cfg["owner_map"].items()}
+
+    profile = {
+        "id": cfg["id"],
+        "name_ar": cfg["name_ar"],
+        "name_en": cfg["name_en"],
+        "country_ar": cfg["country_ar"],
+        "country_en": cfg["country_en"],
+        "period": cfg["period"],
+        "population": None,  # set below from the latest district totals
+        "targets": {},
+        "seeded": True,
+        "geo": {
+            "areas_url": f"data/cities/{cfg['id']}/areas.geojson",
+            "center": cfg["center"], "zoom": cfg["zoom"],
+        },
+    }
+    areas, district_rows = load_districts(cfg["id"], cfg.get("boundaries", "districts.geojson"))
+    city_rows = {
+        period: aggregate_district_rows([r for r in district_rows if r["period"] == period])
+        for period in sorted({r["period"] for r in district_rows})
+    }
+    latest = max(city_rows)
+    profile["population"] = next(
+        (round(float(r["value"])) for r in city_rows[latest] if r["variable_id"] == "VAR_POP_TOTAL"), None)
+    args = (starter_ids,)
+    kwargs = dict(agencies=agencies, agency_by_owner=owner_map)
+    extra = {
+        period: period_slice(profile, period, rows, *args, indicators_by_id, variables, owners, **kwargs)
+        for period, rows in city_rows.items() if period != profile["period"]
+    }
+    city = to_workspace_v2(seed_city_from_values(
+        dict(profile),
+        starter_ids,
+        city_rows[profile["period"]],
+        indicators_by_id,
+        variables,
+        owners,
+        **kwargs,
+    ), extra_periods=extra)
+    city["areas"] = areas
+    for r in district_rows:
+        slot = city["values"].setdefault(r["period"], {}).setdefault(r["area_id"], {})
+        slot[r["variable_id"]] = {
+            "value": float(r["value"]),
+            "quality": r["quality_status"],
+            "source": r["source"],
+            "updated": f"{r['period']}-12-31",
+        }
+    return city
 
 
 def build_seed(indicators, targets, variables, owners):
@@ -931,7 +1081,11 @@ def build_seed(indicators, targets, variables, owners):
             "updated": f"{r['period']}-12-31",
         }
 
-    return {"version": 2, "cities": [demo, amsterdam, strasbourg_kehl]}
+    extra_cities = [
+        build_extra_city(cfg, starter_ids, indicators_by_id, variables, owners)
+        for cfg in EXTRA_CITY_CONFIGS
+    ]
+    return {"version": 2, "cities": [demo, amsterdam, strasbourg_kehl, *extra_cities]}
 
 
 # ---------------------------------------------------------------- sources
@@ -971,11 +1125,16 @@ def validate_sources(src, seed):
 
 
 def build_sources(seed):
-    """The source registries as the site ships them, one per real city: Amsterdam in
-    data/sources.json, Strasbourg-Kehl in data/sources_strasbourg-kehl.json."""
-    ams = validate_sources(load_json("city_workspaces/amsterdam/sources.json"), seed)
-    sk = validate_sources(load_json("city_workspaces/strasbourg-kehl/sources.json"), seed)
-    return ams, sk
+    """The source registries as the site ships them, one per real city, in seed
+    order: Amsterdam in data/sources.json, every later city in
+    data/sources_<city>.json. Returns (city_id, registry) pairs."""
+    out = [("amsterdam", validate_sources(load_json("city_workspaces/amsterdam/sources.json"), seed))]
+    out.append(("strasbourg-kehl", validate_sources(
+        load_json("city_workspaces/strasbourg-kehl/sources.json"), seed)))
+    for cfg in EXTRA_CITY_CONFIGS:
+        out.append((cfg["id"], validate_sources(
+            load_json(f"city_workspaces/{cfg['id']}/sources.json"), seed)))
+    return out
 
 
 def sources_text(src, variables, heading="Sources of the Amsterdam data", tail=None):
@@ -1074,6 +1233,32 @@ def strasbourg_kehl_sources_tail():
             "", "  cities/strasbourg-kehl/areas.geojson", ""]
 
 
+def census_sources_tail(city_id):
+    """The closing section of a US city's part of SOURCES.txt: its district
+    boundaries are extracts of the Census Bureau's TIGER/Line files."""
+    bar = "-" * 78
+    return ["", bar, "Files made from the Census Bureau's boundaries", bar, "",
+            textwrap.fill("The district boundaries in the file below come from the US Census Bureau's "
+                          "TIGER/Line files. Census Bureau data is public domain; the Bureau asks that "
+                          "it be cited as the source: https://www.census.gov/about/policies/open-data.html", 78,
+                          break_long_words=False, break_on_hyphens=False),
+            "", f"  cities/{city_id}/areas.geojson", ""]
+
+
+def osm_sources_tail(city_id, note):
+    """The closing section for a city whose boundaries are OpenStreetMap extracts
+    (Marrakech): the ODbL credit block, with a city-specific note before it."""
+    bar = "-" * 78
+    return ["", bar, "Files made from OpenStreetMap", bar, "",
+            textwrap.fill(note, 78, break_long_words=False, break_on_hyphens=False),
+            "",
+            textwrap.fill("Contains information from OpenStreetMap, which is made available under the Open Database License "
+                          "(ODbL) 1.0. (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright. "
+                          "The data files below are extracts of that database and are available under the same license: "
+                          "https://opendatacommons.org/licenses/odbl/1-0/", 78, break_long_words=False, break_on_hyphens=False),
+            "", f"  cities/{city_id}/areas.geojson", ""]
+
+
 def main():
     owners = build_owners()
     frameworks = build_frameworks()
@@ -1112,7 +1297,9 @@ def main():
     }
 
     seed = build_seed(indicators, targets, variables, owners)
-    sources, sk_sources = build_sources(seed)
+    registries = build_sources(seed)
+    sources = dict(registries)["amsterdam"]
+    sk_sources = dict(registries)["strasbourg-kehl"]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with open(OUT_DIR / "catalog.json", "w", encoding="utf-8") as fh:
@@ -1134,12 +1321,25 @@ def main():
         json.dump(sources, fh, ensure_ascii=False, separators=(",", ":"))
     with open(OUT_DIR / "sources_strasbourg-kehl.json", "w", encoding="utf-8") as fh:
         json.dump(sk_sources, fh, ensure_ascii=False, separators=(",", ":"))
-    (OUT_DIR / "SOURCES.txt").write_text(
-        sources_text(sources, variables)
-        + "\n"
-        + sources_text(sk_sources, variables, heading="Sources of the Strasbourg-Kehl data",
-                       tail=strasbourg_kehl_sources_tail()),
-        encoding="utf-8")
+    text_parts = [
+        sources_text(sources, variables),
+        sources_text(sk_sources, variables, heading="Sources of the Strasbourg-Kehl data",
+                     tail=strasbourg_kehl_sources_tail()),
+    ]
+    cfg_by_id = {c["id"]: c for c in EXTRA_CITY_CONFIGS}
+    for city_id, registry in registries:
+        if city_id in ("amsterdam", "strasbourg-kehl"):
+            continue
+        cfg = cfg_by_id[city_id]
+        with open(OUT_DIR / f"sources_{city_id}.json", "w", encoding="utf-8") as fh:
+            json.dump(registry, fh, ensure_ascii=False, separators=(",", ":"))
+        if cfg.get("sources_tail") == "osm":
+            tail = osm_sources_tail(city_id, cfg["sources_tail_note"])
+        else:
+            tail = census_sources_tail(city_id)
+        text_parts.append(sources_text(
+            registry, variables, heading=cfg["sources_heading"], tail=tail))
+    (OUT_DIR / "SOURCES.txt").write_text("\n".join(text_parts), encoding="utf-8")
 
     print("catalog:", catalog["stats"])
     print("seed cities:", [c["id"] for c in seed["cities"]])
