@@ -2,34 +2,52 @@
    SPDX-License-Identifier: MIT */
 
 /* Where a value comes from: which provider, under which license, and whether the provider
-   published the figure or the Observatory computed it. The registry (data/sources.json) is
-   shipped data, built from city_workspaces/amsterdam/sources.json, and never lives in the
-   visitor's workspace: an edited city still says where its original figures came from.
-   Pure lookups (no DOM, no language), testable in node. */
+   published the figure or the Observatory computed it. The registries (data/sources.json and
+   one file per further city) are shipped data, built from city_workspaces/<city>/sources.json,
+   and never live in the visitor's workspace: an edited city still says where its original
+   figures came from. Pure lookups (no DOM, no language), testable in node. */
 
-let reg = null;
+let registries = [];
+
+/* one registry file per city; data/sources.json stays the first city's file */
+const REGISTRY_FILES = ["data/sources.json", "data/sources_strasbourg-kehl.json"];
 
 export async function loadSources() {
-  // the app stands without it (the labels simply stay away), so a failed load is not fatal
-  try {
-    const res = await fetch("data/sources.json", { cache: "no-cache" });
-    if (res.ok) reg = await res.json();
-  } catch { /* offline or blocked */ }
-  return reg;
+  // the app stands without them (the labels simply stay away), so a failed load is not fatal
+  registries = [];
+  for (const file of REGISTRY_FILES) {
+    try {
+      const res = await fetch(file, { cache: "no-cache" });
+      if (res.ok) registries.push(await res.json());
+    } catch { /* offline or blocked */ }
+  }
+  return registries[0] || null;
 }
 
-export function setSources(registry) { reg = registry; }   // tests
-export function getSources() { return reg; }
+export function setSources(registry) { registries = registry ? (Array.isArray(registry) ? registry : [registry]) : []; }   // tests
+export function getSources() { return registries[0] || null; }
+export function getRegistries() { return registries; }
 
 /* the registry, when it describes this city (the record itself, or its id). A copy imported from
    an export keeps the id of the city its figures came from in `source_city` */
 export function sourcesFor(city) {
   const id = typeof city === "object" ? city?.source_city || city?.id : city;
-  return reg && reg.city === id ? reg : null;
+  return registries.find((r) => r.city === id) || null;
 }
 
-export function sourceInput(id) { return reg?.inputs.find((i) => i.id === id) || null; }
-export function sourceLicense(id) { return reg?.licenses[id] || null; }
+export function sourceInput(id) {
+  for (const reg of registries) {
+    const found = reg.inputs.find((i) => i.id === id);
+    if (found) return found;
+  }
+  return null;
+}
+export function sourceLicense(id) {
+  for (const reg of registries) {
+    if (reg.licenses[id]) return reg.licenses[id];
+  }
+  return null;
+}
 
 const levelOf = (area) => (area === "city" ? "city" : "area");
 const isMeta = (ind) => JSON.stringify(ind?.formula?.expression || "").includes("completeness_pct");

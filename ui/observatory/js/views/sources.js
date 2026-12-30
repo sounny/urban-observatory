@@ -1,16 +1,18 @@
 /* SPDX-FileCopyrightText: 2026 Mohamed Abdelrahman Ebrahim
    SPDX-License-Identifier: MIT */
 
-/* Sources and license: for each Amsterdam value whether the provider published it or the
-   Observatory computed it, from what and how; for each input the provider, dataset, the
+/* Sources and license: for each city's values whether the provider published them or the
+   Observatory computed them, from what and how; for each input the provider, dataset, the
    provider's code, address, retrieval date and license; which years do not compare plainly;
-   and what the application's own license covers. Everything is read from data/sources.json.
+   and what the application's own license covers. Everything is read from the shipped
+   registries (data/sources.json and one file per further city).
    #/sources/<id> opens the page at a value, an input or "license". */
 
 import { t, pick } from "../core/i18n.js";
 import { indicator, variable, getCatalog } from "../core/data.js";
 import { isMeta } from "../core/engine.js";
-import { getSources, sourceInput, sourceLicense, variableOrigin, indicatorOrigin } from "../core/sources.js";
+import { getRegistries, sourceInput, sourceLicense, variableOrigin, indicatorOrigin } from "../core/sources.js";
+import { city } from "../core/store.js";
 import { h, pageHead, icon, emptyState } from "../ui/dom.js";
 import { originTag, originText, sourcesHref } from "../ui/provenance.js";
 
@@ -22,11 +24,14 @@ const date = (d) => h("bdi", { class: "num", dir: "ltr" }, d);
 const licenseName = (l) => (l.name ? latin(l.name) : pick(l));
 
 export function renderSources(id, { arrive = true } = {}) {
-  const src = getSources();
+  const regs = getRegistries();
   const root = h("div", { class: "screen stagger src-screen" });
   root.appendChild(pageHead({ title: t("src_title"), sub: t("src_sub") }));
-  if (src) root.append(valuesSection(src), inputsSection(src), compareSection(src));
-  else root.appendChild(emptyState({ icon: "info", title: t("src_missing"), action: ext("data/SOURCES.txt", t("src_txt")) }));
+  if (regs.length) {
+    for (const src of regs) root.append(cityHead(src), valuesSection(src), inputsSection(src), compareSection(src));
+  } else {
+    root.appendChild(emptyState({ icon: "info", title: t("src_missing"), action: ext("data/SOURCES.txt", t("src_txt")) }));
+  }
   root.appendChild(licenseSection());
 
   if (id) requestAnimationFrame(() => {
@@ -36,6 +41,13 @@ export function renderSources(id, { arrive = true } = {}) {
     if (arrive) target.scrollIntoView({ block: "start" });   // a redraw (language, theme) keeps the reader's place
   });
   return root;
+}
+
+/* one block of sections per city registry, headed by the city's name */
+function cityHead(src) {
+  const c = city(src.city);
+  return h("div", { class: "src-head" },
+    h("h2", { class: "section-title" }, c ? pick(c) : src.city));
 }
 
 /* ---------- published or computed ---------- */

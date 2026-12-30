@@ -254,3 +254,185 @@ https://maps.amsterdam.nl/open_geodata/terms.php
 
   cities/amsterdam/areas.geojson
   cities/amsterdam/land.geojson
+
+Sources of the Strasbourg-Kehl data
+Urban Observatory, https://obs.autos
+
+Where the numbers and map layers in this folder come from, under which
+license, and which values the Urban Observatory computed. Licenses checked on
+the providers' pages on 2026-12-30. The site's MIT license does not cover this
+data. The same list, in Arabic and English:
+https://obs.autos/?lang=en#/sources
+
+------------------------------------------------------------------------------
+Inputs
+------------------------------------------------------------------------------
+
+Socle workbook 2021, population and households by district, 2021
+  Provider      Ville et Eurometropole de Strasbourg, Direction urbanisme et
+                territoires (Geomatique et connaissance du territoire)
+  Dataset       Socle des indicateurs socio-demographiques des quartiers elus
+  Code          socle_indicateurs_quartiers_elus_2021
+  Address       https://sig.strasbourg.eu/datastrasbourg/socle_indicateurs_quartiers_elus_2021/socle_indicateurs_QuartiersElus_2021_OD.xlsx
+  Page          https://data.strasbourg.eu/explore/dataset/socle_indicateurs_quartiers_elus_2021/information/
+  Retrieved     2026-12-30
+  Compared      with the provider on 2026-12-30: All 40 extracted figures
+                (population and households, 20 districts) match the workbook
+                totals; the Strasbourg column reads 291,313 on every sheet
+  License       Licence Ouverte 2.0 (Etalab),
+                https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Confirmed at  https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Note          One sheet per district. The district figure is the workbook's
+                TOTAL column, built by the Eurometropole from INSEE census
+                results at IRIS level; census counts at that level are
+                weighted estimates, which is why they are not whole numbers.
+
+Socle workbook 2022, population and households by district, 2022
+  Provider      Ville et Eurometropole de Strasbourg, Direction urbanisme et
+                territoires (Geomatique et connaissance du territoire)
+  Dataset       Socle des indicateurs socio-demographiques des quartiers elus
+  Code          socle_indicateurs_quartiers_elus_2022
+  Address       https://sig.strasbourg.eu/datastrasbourg/socle_indicateurs_quartiers_elus_2022/socle_indicateurs_socio_demo_QuartiersElus_2022_OD.xlsx
+  Page          https://data.strasbourg.eu/explore/dataset/socle_indicateurs_quartiers_elus_2022/information/
+  Retrieved     2026-12-30
+  Compared      with the provider on 2026-12-30: All 40 extracted figures
+                (population and households, 20 districts) match the workbook
+                totals; the Strasbourg column reads 291,709 on every sheet
+  License       Licence Ouverte 2.0 (Etalab),
+                https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Confirmed at  https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Note          One sheet per district. The district figure is the workbook's
+                TOTAL column, built by the Eurometropole from INSEE census
+                results at IRIS level; census counts at that level are
+                weighted estimates, which is why they are not whole numbers.
+
+District perimeters, quartiers elus 2020-2026, 2020-2026
+  Provider      Ville et Eurometropole de Strasbourg
+  Dataset       Perimetres des quartiers elus de la Ville de Strasbourg
+  Code          quartiers_elus_2020
+  Address       https://data.strasbourg.eu/api/explore/v2.1/catalog/datasets/quartiers_elus_2020/exports/geojson
+  Page          https://data.strasbourg.eu/explore/dataset/quartiers_elus_2020/information/
+  Retrieved     2026-12-30
+  License       Licence Ouverte 2.0 (Etalab),
+                https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Confirmed at  https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Note          The 20 district polygons the socle workbooks are compiled on.
+
+Census population per 100 m grid cell, 2022
+  Provider      Statistisches Bundesamt (Destatis)
+  Dataset       Zensus 2022, Bevoelkerungszahl im 100-m-Gitter
+  Code          Zensus2022_Bevoelkerungszahl_100m-Gitter
+  Address       https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip
+  Page          https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_publikationen.html
+  Retrieved     2026-12-30
+  License       Destatis open data, free use with attribution,
+                https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_publikationen.html
+  Confirmed at  https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_publikationen.html
+  Note          Cell values are the census counts of 15 May 2022 after the
+                cell-key perturbation the statistical offices apply for
+                disclosure control.
+
+Private households per 100 m grid cell, 2022
+  Provider      Statistisches Bundesamt (Destatis)
+  Dataset       Zensus 2022, Groesse des privaten Haushalts im 100-m-Gitter
+  Code          Zensus2022_Groesse_des_privaten_Haushalts_100m-Gitter
+  Address       https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Groesse_des_privaten_Haushalts_in_Gitterzellen.zip
+  Page          https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_publikationen.html
+  Retrieved     2026-12-30
+  License       Destatis open data, free use with attribution,
+                https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_publikationen.html
+  Confirmed at  https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_publikationen.html
+  Note          The total-households column of each cell is used; cell values
+                carry the same cell-key perturbation as the population file.
+
+Kehl municipality and Ortsteil boundaries, 2026
+  Provider      OpenStreetMap contributors
+  Dataset       OpenStreetMap administrative boundaries
+  Code          relations 452979 + 10180633, 10180634, 10180635, 10180636,
+                10180637, 10180638, 6008190, 8812709, 8812718, 17747858
+  Address       https://www.openstreetmap.org/relation/452979
+  Page          https://www.openstreetmap.org/copyright
+  Retrieved     2026-12-30
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://opendatacommons.org/licenses/odbl/1-0/
+  Note          The Kernstadt polygon is the municipality minus its 10 subarea
+                relations; Sundheim has no relation of its own and lies in the
+                Kernstadt. The OpenStreetMap outline measures 75.05 km2
+                against the official 75.07 km2.
+
+------------------------------------------------------------------------------
+Published or computed
+------------------------------------------------------------------------------
+
+Total households (VAR_HOUSEHOLDS_TOTAL)
+  Districts     computed by the Urban Observatory. Strasbourg districts: the
+                Eurometropole's published district totals from the socle
+                workbooks. Kehl districts: the Urban Observatory's sums of the
+                published Zensus 2022 100 m grid cells (total households per
+                cell) whose centroids fall in the district.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                Kehl enters in 2022.
+  From          Socle workbook 2021, population and households by district;
+                Socle workbook 2022, population and households by district;
+                Private households per 100 m grid cell
+
+Total urban population (VAR_POP_TOTAL)
+  Districts     computed by the Urban Observatory. Strasbourg districts: the
+                Eurometropole's published district totals from the socle
+                workbooks, taken unchanged. Kehl districts: the Urban
+                Observatory's sums of the published Zensus 2022 100 m grid
+                cells whose centroids fall in the district, so the Kehl total
+                of 38,631 sits 75 people (0.2 percent) above the published
+                municipal census count of 38,556, which assigns people by
+                address rather than by cell centroid.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown.
+                In 2021 the sum covers the 20 Strasbourg districts only; Kehl
+                enters in 2022.
+  From          Socle workbook 2021, population and households by district;
+                Socle workbook 2022, population and households by district;
+                Census population per 100 m grid cell
+
+Urban area (VAR_URBAN_AREA_SQKM)
+  Districts     computed by the Urban Observatory. Geodesic area of the
+                district boundary: the Eurometropole's published perimeters
+                for Strasbourg, the OpenStreetMap administrative boundaries
+                for Kehl.
+  Whole city    computed by the Urban Observatory. Sum of the district areas.
+  From          District perimeters, quartiers elus 2020-2026; Kehl
+                municipality and Ortsteil boundaries
+
+------------------------------------------------------------------------------
+Comparing years
+------------------------------------------------------------------------------
+
+Kehl's districts carry Zensus 2022 values only, so the 2021 city total covers
+the 20 Strasbourg districts alone. A change between 2021 and 2022 mixes real
+change with the wider coverage and is not a like-for-like growth figure.
+
+The app totals the districts it shows. The Eurometropole's published
+Strasbourg totals (291,313 in 2021 and 291,709 in 2022) run about 0.3 percent
+above the sum of the 20 quartiers elus, so the app's Strasbourg subtotal is
+not the published city figure.
+
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The Kehl district boundaries in the
+file below are extracts of that database and are available under the same
+license: https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/strasbourg-kehl/areas.geojson
+
+------------------------------------------------------------------------------
+Files made from the city's boundaries
+------------------------------------------------------------------------------
+
+The Strasbourg district boundaries are published by the Ville et Eurometropole
+de Strasbourg on data.strasbourg.eu under the Licence Ouverte 2.0, and the
+same terms apply to the Strasbourg part of this copy:
+https://www.etalab.gouv.fr/licence-ouverte-open-licence
+
+  cities/strasbourg-kehl/areas.geojson
