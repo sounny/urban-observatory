@@ -11,7 +11,8 @@ let registries = [];
 
 /* one registry file per city; data/sources.json stays the first city's file */
 const REGISTRY_FILES = ["data/sources.json", "data/sources_strasbourg-kehl.json",
-  "data/sources_austin.json", "data/sources_houston.json", "data/sources_dfw.json"];
+  "data/sources_austin.json", "data/sources_houston.json", "data/sources_dfw.json",
+  "data/sources_marrakech.json"];
 
 export async function loadSources() {
   // the app stands without them (the labels simply stay away), so a failed load is not fatal

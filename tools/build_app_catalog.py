@@ -784,6 +784,28 @@ EXTRA_CITY_CONFIGS = [
         },
         "sources_heading": "Sources of the Dallas-Fort Worth data",
     },
+    {
+        "id": "marrakech",
+        "name_ar": "مراكش",
+        "name_en": "Marrakech",
+        "country_ar": "المغرب",
+        "country_en": "Morocco",
+        "period": "2024",
+        "center": [-7.99, 31.63], "zoom": 11,
+        "boundaries": "districts.geojson",
+        "owner_map": {
+            "OWNER_NATIONAL_STATISTICS": "hcp",
+            "OWNER_MUNICIPAL_PLANNING": "agence_urbaine_marrakech",
+            "OWNER_TRANSPORT_AUTHORITY": "alsa_marrakech",
+            "OWNER_ENVIRONMENT_AUTHORITY": "ored_marrakech_safi",
+            "OWNER_WATER_UTILITY": "radeema",
+            "OWNER_WASTE_AUTHORITY": "commune_marrakech",
+            "OWNER_SERVICE_DELIVERY_UNIT": "commune_marrakech",
+        },
+        "sources_heading": "Sources of the Marrakech data",
+        "sources_tail": "osm",
+        "sources_tail_note": "The district boundaries are the administrative limits of the arrondissements and communes of the Marrakech urban area as mapped in OpenStreetMap; Morocco publishes no open official boundary file for these units that this project could obtain.",
+    },
 ]
 
 

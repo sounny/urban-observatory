@@ -936,3 +936,134 @@ TIGER/Line files. Census Bureau data is public domain; the Bureau asks that it
 be cited as the source: https://www.census.gov/about/policies/open-data.html
 
   cities/dfw/areas.geojson
+
+Sources of the Marrakech data
+Urban Observatory, https://obs.autos
+
+Where the numbers and map layers in this folder come from, under which
+license, and which values the Urban Observatory computed. Licenses checked on
+the providers' pages on 2026-12-30. The site's MIT license does not cover this
+data. The same list, in Arabic and English:
+https://obs.autos/?lang=en#/sources
+
+------------------------------------------------------------------------------
+Inputs
+------------------------------------------------------------------------------
+
+Legal population from the RGPH 2024 census results (Excel file), 2024
+  Provider      Haut-Commissariat au Plan (HCP)
+  Dataset       Population legale du Royaume du Maroc selon les resultats du
+                RGPH 2024, format EXCEL
+  Code          RGPH 2024, decret 2.24.1009
+  Address       https://www.hcp.ma/file/242341/
+  Page          https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral
+  Retrieved     2026-12-30
+  Compared      with the provider on 2026-12-30: All ten district figures
+                match the printed table; the five arrondissements sum exactly
+                to the Commune de Marrakech row (1,002,697 people, 268,925
+                households), and Moroccans plus foreigners equal the
+                population on every row used.
+  License       Haut-Commissariat au Plan, open publication with attribution,
+                https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Confirmed at  https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Note          The official table fixed by decree 2.24.1009: population and
+                households by commune and arrondissement. The figures are read
+                from the HCP's own file, not from any secondary compilation.
+
+Legal population from the RGPH 2014 census results (PDF file), 2014
+  Provider      Haut-Commissariat au Plan (HCP)
+  Dataset       Recensement General de la Population et de l'Habitat de 2014:
+                Population Legale du Maroc (PDF, 136 pages)
+  Code          RGPH 2014, population legale
+  Address       https://www.hcp.ma/file/230037/
+  Page          https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral
+  Retrieved     2026-12-30
+  Compared      with the provider on 2026-12-30: Every row used satisfies
+                Moroccans plus foreigners equals population; the five
+                arrondissements plus Mechouar-Kasba sum to 928,850, the figure
+                published for the Marrakech municipality in 2014.
+  License       Haut-Commissariat au Plan, open publication with attribution,
+                https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Confirmed at  https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Note          The official 2014 table as a PDF; the ten units' rows were
+                extracted with a layout-preserving text conversion and checked
+                arithmetically inside the fetch script.
+
+Arrondissement and commune boundaries in OpenStreetMap, 2026
+  Provider      OpenStreetMap contributors
+  Dataset       OpenStreetMap administrative boundaries, read through the
+                Overpass API
+  Code          OSM relations 2799527, 2799528, 2799529, 2799533, 2799534,
+                2799537, 2824264, 2824271, 2824277, 2824278
+  Address       https://www.openstreetmap.org/copyright
+  Page          https://overpass-api.de/
+  Retrieved     2026-12-30
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          Morocco publishes no open official boundary file for these
+                units that this project could obtain, so the boundaries come
+                from OpenStreetMap and the district areas computed from them
+                are labelled estimated.
+
+------------------------------------------------------------------------------
+Published or computed
+------------------------------------------------------------------------------
+
+Total households (VAR_HOUSEHOLDS_TOTAL)
+  Districts     published by the provider. The legal household count published
+                by the HCP for each arrondissement or commune in the 2014 and
+                2024 censuses, taken unchanged.
+  Whole city    computed by the Urban Observatory. Sum of the ten districts
+                shown; the frame is the Marrakech urban area as this registry
+                defines it, not the whole prefecture.
+  From          Legal population from the RGPH 2014 census results (PDF file);
+                Legal population from the RGPH 2024 census results (Excel
+                file)
+
+Total urban population (VAR_POP_TOTAL)
+  Districts     published by the provider. The legal population published by
+                the HCP for each arrondissement or commune in the 2014 and
+                2024 censuses, taken unchanged. No grid allocation and no
+                estimation.
+  Whole city    computed by the Urban Observatory. Sum of the ten districts
+                shown; the frame is the Marrakech urban area as this registry
+                defines it, not the whole prefecture (1,571,580 people in
+                2024).
+  From          Legal population from the RGPH 2014 census results (PDF file);
+                Legal population from the RGPH 2024 census results (Excel
+                file)
+
+Urban area (VAR_URBAN_AREA_SQKM)
+  Districts     computed by the Urban Observatory. Geodesic area of the
+                district perimeter in OpenStreetMap. The boundaries are
+                community data, not an official file, so the value is
+                estimated.
+  Whole city    computed by the Urban Observatory. Sum of the district areas.
+  From          Arrondissement and commune boundaries in OpenStreetMap
+
+------------------------------------------------------------------------------
+Comparing years
+------------------------------------------------------------------------------
+
+The two periods are complete censuses ten years apart (RGPH 2014 and RGPH
+2024), not overlapping survey windows, so a change between them is real growth
+or decline over the decade. The ten units are the same at both censuses;
+Mechouar-Kasba is a separate municipality counted on its own in both tables
+and is a district in both periods, so the frame is like for like.
+
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+The district boundaries are the administrative limits of the arrondissements
+and communes of the Marrakech urban area as mapped in OpenStreetMap; Morocco
+publishes no open official boundary file for these units that this project
+could obtain.
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The data files below are extracts of
+that database and are available under the same license:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/marrakech/areas.geojson
