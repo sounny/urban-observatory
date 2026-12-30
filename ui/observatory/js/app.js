@@ -20,7 +20,7 @@ import { t, getLang, setLang, pick } from "./core/i18n.js";
 import { loadCatalog } from "./core/data.js";
 import { loadWorkspace, subscribe, city } from "./core/store.js";
 import { loadSources } from "./core/sources.js";
-import { currentRoute, screenKey } from "./core/router.js";
+import { currentRoute, formatHash, screenKey } from "./core/router.js";
 import { h, ICONS, getTheme, setTheme, toast, icon, menu, openModal } from "./ui/dom.js";
 import { renderOverview } from "./views/overview.js";
 import { renderCatalog } from "./views/catalog.js";
@@ -265,6 +265,9 @@ async function boot() {
   subscribe(demoNoticeOnce);
   window.addEventListener("hashchange", onRoute);
   window.addEventListener("uo:storage-error", () => toast(t("storage_error"), "warn"));
+  /* this version opens on the city menu: a bare URL (no hash at all) lands on
+     Cities. "#/" stays the overview's own address, one click away in the nav. */
+  if (!location.hash) history.replaceState(history.state, "", formatHash({ name: "cities" }));
   const route = currentRoute();
   buildShell(route);
   mountView(route, { arrive: true });
