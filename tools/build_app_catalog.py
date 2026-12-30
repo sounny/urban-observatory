@@ -764,6 +764,26 @@ EXTRA_CITY_CONFIGS = [
         },
         "sources_heading": "Sources of the Houston-Galveston data",
     },
+    {
+        "id": "dfw",
+        "name_ar": "دالاس-فورت وورث",
+        "name_en": "Dallas-Fort Worth",
+        "country_ar": "الولايات المتحدة",
+        "country_en": "United States",
+        "period": "2023",
+        "center": [-97.1, 32.9], "zoom": 8.4,
+        "boundaries": "districts.geojson",
+        "owner_map": {
+            "OWNER_NATIONAL_STATISTICS": "us_census_bureau",
+            "OWNER_MUNICIPAL_PLANNING": "nctcog",
+            "OWNER_TRANSPORT_AUTHORITY": "dart",
+            "OWNER_ENVIRONMENT_AUTHORITY": "tceq",
+            "OWNER_WATER_UTILITY": "dallas_water",
+            "OWNER_WASTE_AUTHORITY": "city_of_dallas",
+            "OWNER_SERVICE_DELIVERY_UNIT": "city_of_dallas",
+        },
+        "sources_heading": "Sources of the Dallas-Fort Worth data",
+    },
 ]
 
 

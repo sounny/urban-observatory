@@ -769,3 +769,170 @@ TIGER/Line files. Census Bureau data is public domain; the Bureau asks that it
 be cited as the source: https://www.census.gov/about/policies/open-data.html
 
   cities/houston/areas.geojson
+
+Sources of the Dallas-Fort Worth data
+Urban Observatory, https://obs.autos
+
+Where the numbers and map layers in this folder come from, under which
+license, and which values the Urban Observatory computed. Licenses checked on
+the providers' pages on 2026-12-30. The site's MIT license does not cover this
+data. The same list, in Arabic and English:
+https://obs.autos/?lang=en#/sources
+
+------------------------------------------------------------------------------
+Inputs
+------------------------------------------------------------------------------
+
+ACS 2023 population by place within county and by county (table B01003), 2023
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2023.B01003
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2026-12-30
+  Compared      with the provider on 2026-12-30: The app's district sums equal
+                the sixteen counties' published totals in the same file
+                exactly (8,007,162 in 2023).
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Place-within-county figures are summary level 155 and county
+                figures are level 050. The Census API now requires a key, so
+                the figures are read from these official summary files
+                instead.
+
+ACS 2023 occupied housing units (table B25003), 2023
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2023.B25003
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25003.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Households here are the occupied housing units of table
+                B25003, the standard ACS household count.
+
+ACS 2021 population by place within county and by county (table B01003), 2021
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2021.B01003
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b01003.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          The 2017-2021 five-year window.
+
+ACS 2021 occupied housing units (table B25003), 2021
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2021.B25003
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25003.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          The 2017-2021 five-year window.
+
+Texas incorporated place boundaries, TIGER/Line 2024, 2024
+  Provider      US Census Bureau
+  Dataset       TIGER/Line 2024 shapefiles, places
+  Code          tl_2024_48_place
+  Address       https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_48_place.zip
+  Page          https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Place polygons are clipped to the sixteen counties.
+                Census-designated places are not districts; their residents
+                sit in the county remainders.
+
+United States county boundaries, TIGER/Line 2024, 2024
+  Provider      US Census Bureau
+  Dataset       TIGER/Line 2024 shapefiles, counties
+  Code          tl_2024_us_county
+  Address       https://www2.census.gov/geo/tiger/TIGER2024/COUNTY/tl_2024_us_county.zip
+  Page          https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Each county remainder district is the county polygon minus the
+                district places inside it. The county geoids were read from
+                this file, not from memory.
+
+------------------------------------------------------------------------------
+Published or computed
+------------------------------------------------------------------------------
+
+Total households (VAR_HOUSEHOLDS_TOTAL)
+  Districts     computed by the Urban Observatory. Place districts: the Urban
+                Observatory's sums of the Census Bureau's published
+                place-within-county figures (occupied units, table B25003)
+                across the sixteen counties. Remainder districts: the
+                published county total minus the parts of the places shown as
+                districts in that county.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                the districts partition the sixteen counties completely.
+  From          ACS 2021 occupied housing units (table B25003); ACS 2023
+                occupied housing units (table B25003); Texas incorporated
+                place boundaries, TIGER/Line 2024; United States county
+                boundaries, TIGER/Line 2024
+
+Total urban population (VAR_POP_TOTAL)
+  Districts     computed by the Urban Observatory. Place districts: the Urban
+                Observatory's sums of the Census Bureau's published
+                place-within-county figures (table B01003) across the sixteen
+                counties. Remainder districts: the published county total
+                minus the parts of the places shown as districts in that
+                county, so they hold the unincorporated land, the places below
+                the size threshold and the census-designated places.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                the districts partition the sixteen counties completely, so
+                the total equals the sum of the published county totals.
+  From          ACS 2021 population by place within county and by county
+                (table B01003); ACS 2023 population by place within county and
+                by county (table B01003); Texas incorporated place boundaries,
+                TIGER/Line 2024; United States county boundaries, TIGER/Line
+                2024
+
+Urban area (VAR_URBAN_AREA_SQKM)
+  Districts     computed by the Urban Observatory. Geodesic area of the
+                district boundary as published by the Census Bureau in
+                TIGER/Line 2024, clipped to the sixteen-county frame.
+  Whole city    computed by the Urban Observatory. Sum of the district areas.
+  From          Texas incorporated place boundaries, TIGER/Line 2024; United
+                States county boundaries, TIGER/Line 2024
+
+------------------------------------------------------------------------------
+Comparing years
+------------------------------------------------------------------------------
+
+The 2021 period is the ACS 2017-2021 five-year estimate and the 2023 period is
+the 2019-2023 estimate; the two windows share three years, so a change between
+the periods is not a clean two-year growth figure.
+
+Dallas-Fort Worth here is the sixteen-county North Central Texas Council of
+Governments region (Texas State Planning Region 4), not the council's own
+twelve-county Metropolitan Planning Area. The app totals the districts it
+shows. The districts partition the sixteen counties completely, so the city
+total equals the sum of the published county totals (8,007,162 in 2023).
+
+------------------------------------------------------------------------------
+Files made from the Census Bureau's boundaries
+------------------------------------------------------------------------------
+
+The district boundaries in the file below come from the US Census Bureau's
+TIGER/Line files. Census Bureau data is public domain; the Bureau asks that it
+be cited as the source: https://www.census.gov/about/policies/open-data.html
+
+  cities/dfw/areas.geojson
