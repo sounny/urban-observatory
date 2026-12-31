@@ -237,6 +237,18 @@ METROS = {
             "Caddo Mills": "كادو ميلز", "Ponder": "بوندر",
         },
     },
+    "gainesville": {
+        "state": "12",
+        "counties": {  # the Gainesville FL metropolitan statistical area
+            "12001": ("Alachua County", "مقاطعة ألاتشوا"),
+            "12075": ("Levy County", "مقاطعة ليفي"),
+        },
+        "place_ar": {
+            "Gainesville": "غينزفيل", "Alachua": "ألاتشوا",
+            "Newberry": "نيوبيري", "High Springs": "هاي سبرينغز",
+            "Williston": "ويليستون",
+        },
+    },
 }
 
 
@@ -295,7 +307,12 @@ def load_acs(year: str):
     occupied housing units of table B25003.
     """
     wanted = {}
-    for table, col in ((POP_TABLE, "E001"), (HH_TABLE, "E002")):
+    # Households are B25003 column E001: the table's universe is occupied
+    # housing units, so its total is the occupied-unit count. E002 would
+    # be owner-occupied units only (E002 + E003 = E001); an earlier
+    # version of this script read E002 and understated households in all
+    # four US cities, corrected 2026-12-30.
+    for table, col in ((POP_TABLE, "E001"), (HH_TABLE, "E001")):
         path = acs_table(year, table)
         with open(path, encoding="utf-8-sig") as fh:
             reader = csv.reader(fh, delimiter="|")
