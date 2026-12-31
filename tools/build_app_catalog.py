@@ -806,6 +806,26 @@ EXTRA_CITY_CONFIGS = [
         "sources_tail": "osm",
         "sources_tail_note": "The district boundaries are the administrative limits of the arrondissements and communes of the Marrakech urban area as mapped in OpenStreetMap; Morocco publishes no open official boundary file for these units that this project could obtain.",
     },
+    {
+        "id": "gainesville",
+        "name_ar": "غينزفيل",
+        "name_en": "Gainesville",
+        "country_ar": "الولايات المتحدة",
+        "country_en": "United States",
+        "period": "2023",
+        "center": [-82.45, 29.6], "zoom": 9.8,
+        "boundaries": "districts.geojson",
+        "owner_map": {
+            "OWNER_NATIONAL_STATISTICS": "us_census_bureau",
+            "OWNER_MUNICIPAL_PLANNING": "gainesville_mtpo",
+            "OWNER_TRANSPORT_AUTHORITY": "gainesville_rts",
+            "OWNER_ENVIRONMENT_AUTHORITY": "florida_dep",
+            "OWNER_WATER_UTILITY": "gru",
+            "OWNER_WASTE_AUTHORITY": "city_of_gainesville",
+            "OWNER_SERVICE_DELIVERY_UNIT": "city_of_gainesville",
+        },
+        "sources_heading": "Sources of the Gainesville data",
+    },
 ]
 
 
