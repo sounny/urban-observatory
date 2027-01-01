@@ -32,16 +32,6 @@ export function renderCities() {
         h("span", { class: "city-create-title" }, t("cities_create")),
         h("span", { class: "city-create-sub" }, t("cities_create_sub"))))));
 
-  // the fictional demo city: kept for trying data entry, out of the story's way
-  const sandbox = cities().filter((c) => !isShowcase(c));
-  if (sandbox.length) {
-    root.appendChild(h("section", { class: "city-sandbox" },
-      h("div", { class: "city-sandbox-head" },
-        h("h2", { class: "city-sandbox-title" }, t("cities_sandbox")),
-        h("p", { class: "city-sandbox-sub" }, t("cities_sandbox_sub"))),
-      h("div", { class: "city-grid" }, sandbox.map(cityCard))));
-  }
-
   return root;
 }
 

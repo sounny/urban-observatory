@@ -268,8 +268,8 @@ const CHECKS = [
     if (!report.includes(own) || !report.includes("SDG 11.2.1") || report.includes(un)) return "the report does not say whose formulas it uses";
     if (await p.evaluate(`document.querySelectorAll(".rp-near").length`) !== 7) return "the report does not list the seven close UN indicators";
     if (!(await p.evaluate(`document.querySelector(".rp-near").textContent`)).includes(cityWord)) return "Amsterdam's report does not say what its own figures count";
-    const sandbox = await read("city/demo_city/report", ".report-sheet .rp-near");
-    if (!sandbox || sandbox.includes(cityWord)) return "another city's report describes Amsterdam's figures";
+    const other = await read("city/strasbourg-kehl/report", ".report-sheet .rp-near");
+    if (!other || other.includes(cityWord)) return "another city's report describes Amsterdam's figures";
     const lic = await read("sources", "[data-src=license]");
     if ((lic.match(/OBS-[A-Z]{3}-00[12]/g) || []).length !== 10 || !lic.includes(covers)) return "the license does not name the ten own indicators";
     const line = await p.evaluate(`document.querySelector(".lab-line")?.textContent.replace(/\\s+/g, " ").trim()`);

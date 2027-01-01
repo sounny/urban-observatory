@@ -904,44 +904,10 @@ def build_seed(indicators, targets, variables, owners):
     indicators_by_id = {i["id"]: i for i in indicators}
     starter_ids = [i["id"] for i in indicators if i["status"] == "operational"]
 
-    demo_targets = {
-        ind_id: {
-            "baseline_period": t["baseline_period"],
-            "baseline_value": float(t["baseline_value"]) if t["baseline_value"] else None,
-            "target_period": t["target_period"],
-            "target_value": float(t["target_value"]) if t["target_value"] else None,
-            "target_min": float(t["target_min"]) if t["target_min"] else None,
-            "target_max": float(t["target_max"]) if t["target_max"] else None,
-            "direction": t["direction"],
-        }
-        for (ind_id, city_id), t in targets.items()
-        if city_id == "demo_city"
-    }
-
-    demo_profile = {
-            "id": "demo_city",
-            "name_ar": "مدينة المرصد التجريبية",
-            "name_en": "Demo Observatory City",
-            "country_ar": "دولة افتراضية",
-            "country_en": "Fictional Country",
-            "period": "2026",
-            "population": 1250000,
-            "targets": demo_targets,
-            "seeded": True,
-    }
-    multi = load_csv("data/values_multi_period.csv")
-    demo_2025 = period_slice(
-        demo_profile, "2025",
-        [r for r in multi if r["city_id"] == "demo_city" and r["period"] == "2025"],
-        starter_ids, indicators_by_id, variables, owners,
-    )
-    demo = to_workspace_v2(
-        seed_city_from_values(
-            dict(demo_profile), starter_ids, load_csv("data/values.csv"),
-            indicators_by_id, variables, owners,
-        ),
-        extra_periods={"2025": demo_2025},
-    )
+    # The fictional Demo (sandbox) city was dropped from the seed on 1 Jan 2027
+    # (Anwar's call): the Cities list ships real cities only. The starter data
+    # files (data/values.csv, data/targets.csv, data/values_multi_period.csv)
+    # stay in the repo as the no-database starter example they document.
 
     ams_registry = load_json("city_workspaces/amsterdam/organizations/agency_registry.json")["agencies"]
     ams_agencies = [
@@ -1167,7 +1133,7 @@ def build_seed(indicators, targets, variables, owners):
         build_extra_city(cfg, starter_ids, indicators_by_id, variables, owners)
         for cfg in EXTRA_CITY_CONFIGS
     ]
-    return {"version": 2, "cities": [demo, amsterdam, strasbourg_kehl, *extra_cities]}
+    return {"version": 2, "cities": [amsterdam, strasbourg_kehl, *extra_cities]}
 
 
 # ---------------------------------------------------------------- sources

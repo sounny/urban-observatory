@@ -84,3 +84,19 @@ test("store: a workspace edited under an earlier release gets the current source
   assert.deepEqual([at(now, "VAR_POP_TOTAL").value, at(now, "VAR_POP_TOTAL").source, kind(now, "VAR_POP_TOTAL")], [7, "", "edited"]);
   assert.deepEqual([at(now, "VAR_URBAN_AREA_SQKM").quality, kind(now, "VAR_URBAN_AREA_SQKM")], ["estimated", "published"]);
 });
+
+test("store: a seeded city the seed no longer ships leaves on refresh, unless this browser edited it", async () => {
+  const old = JSON.parse(file("data/seed_workspace.json"));
+  old.seedRevision = "earlier";
+  const ghost = JSON.parse(JSON.stringify(old.cities[0]));
+  ghost.id = "demo_city"; ghost.seeded = true; ghost.edited = false;
+  const kept = JSON.parse(JSON.stringify(old.cities[0]));
+  kept.id = "demo_city_edited"; kept.seeded = true; kept.edited = true;
+  old.cities.push(ghost, kept);
+  localStorage.setItem("uo_workspace", JSON.stringify(old));
+  const fresh = await import("../../ui/observatory/js/core/store.js?dropdemo");
+  await fresh.loadWorkspace();
+  assert.equal(fresh.city("demo_city"), undefined);
+  assert.ok(fresh.city("demo_city_edited"), "an edited seeded city is the user's own work and stays");
+  assert.ok(fresh.city("amsterdam"), "shipped cities stay");
+});

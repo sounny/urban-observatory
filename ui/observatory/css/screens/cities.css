@@ -128,12 +128,6 @@ html[dir="rtl"] .cy-bar > i { transform-origin: right center; }
 .city-create-title { font-size: 15px; font-weight: 700; color: var(--ink-hi); }
 .city-create-sub { font-size: 13px; color: var(--ink-dim); line-height: 1.6; text-wrap: pretty; }
 
-/* ---------------- sandbox: quieter, below a hairline ---------------- */
-.city-sandbox { margin-top: var(--section-gap); padding-top: var(--s-5); border-top: 1px solid var(--line); }
-.city-sandbox-head { display: flex; align-items: baseline; gap: 6px var(--s-3); flex-wrap: wrap; margin-bottom: var(--s-4); }
-.city-sandbox-title { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 800; color: var(--ink-hi); }
-.city-sandbox-sub { margin: 0; font-size: 13.5px; color: var(--ink-dim); }
-
 /* ---------------- create form: tighter title → fields ---------------- */
 .city-form .field-group { gap: var(--s-3); }
 /* the pairs are short (a name in two scripts): they stay side by side on phones too */

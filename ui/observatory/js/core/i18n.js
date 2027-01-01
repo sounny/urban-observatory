@@ -332,8 +332,6 @@ const DICT = {
   ex_dash_d: ["مؤشرات المدينة والأحياء، اتجاهاتها ومصادرها", "City and district indicators, trends and sources"],
   ex_compare_d: ["قارن الأحياء والمدن على المؤشرات المشتركة", "Compare districts and cities on shared indicators"],
   ex_report_d: ["تقرير جاهز للطباعة أو الحفظ PDF", "A print-ready report, or save it as PDF"],
-  cities_sandbox: ["مساحة تجريبية", "Sandbox"],
-  cities_sandbox_sub: ["مدينة افتراضية لتجربة إدخال البيانات والحساب، لا تظهر في الحكاية", "A fictional city for trying data entry and calculation, kept out of the story"],
   story_chapter: ["الفصل {i} من {n}", "Chapter {i} of {n}"],
   ov_cta_map: ["استكشف أمستردام ثلاثية الأبعاد", "Explore Amsterdam in 3D"],
   ov_hero_caption: ["{ind} لكل حي في {p}", "{ind} by district, {p}"],

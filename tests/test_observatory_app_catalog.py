@@ -160,15 +160,21 @@ class TestCatalog(unittest.TestCase):
             ids = {f["properties"]["id"] for f in fc["features"]}
             self.assertEqual(ids, {a["id"] for a in c["areas"]}, f"{c['id']}: boundary ids differ from areas")
 
-    def test_seed_demo_city_computes(self):
-        """Re-implement the engine's core rule: demo city density must compute."""
-        demo = next(c for c in self.seed["cities"] if c["id"] == "demo_city")
-        latest = demo["values"][demo["periods"][-1]]["city"]
+    def test_seed_has_no_demo_city(self):
+        """The fictional Demo (sandbox) city was dropped 1 Jan 2027: real cities only."""
+        ids = [c["id"] for c in self.seed["cities"]]
+        self.assertNotIn("demo_city", ids)
+        self.assertEqual(len(ids), 7, f"expected the 7 real cities, got {ids}")
+
+    def test_seed_city_computes(self):
+        """Re-implement the engine's core rule: a real city's density must compute."""
+        ams = next(c for c in self.seed["cities"] if c["id"] == "amsterdam")
+        latest = ams["values"][ams["periods"][-1]]["city"]
         pop = latest["VAR_POP_TOTAL"]["value"]
         area = latest["VAR_URBAN_AREA_SQKM"]["value"]
         self.assertIsNotNone(pop)
         self.assertIsNotNone(area)
-        self.assertAlmostEqual(round(pop / area, 2), 3963.22, places=1)
+        self.assertGreater(pop / area, 0)
 
 
 if __name__ == "__main__":

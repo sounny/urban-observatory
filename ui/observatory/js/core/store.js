@@ -66,6 +66,10 @@ function eachValue(c, fn) {
    browser has not edited; cities the user touched (or created) are never replaced. */
 function mergeSeed(ws, seed) {
   if (!seed || ws.seedRevision === seed.revision) return ws;
+  // a seeded city the seed no longer ships (the Demo city, dropped 1 Jan 2027) leaves
+  // with the refresh, unless this browser edited it: the user's own work is never dropped
+  const shippedIds = new Set(seed.cities.map((c) => c.id));
+  ws.cities = ws.cities.filter((c) => !c.seeded || c.edited || shippedIds.has(c.id));
   for (const fresh of seed.cities) {
     const i = ws.cities.findIndex((c) => c.id === fresh.id);
     if (i < 0) ws.cities.push(fresh);
