@@ -603,6 +603,7 @@ def load_strasbourg_kehl_districts():
     out = OUT_DIR / "cities" / "strasbourg-kehl"
     out.mkdir(parents=True, exist_ok=True)
     (out / "areas.geojson").write_text(json.dumps(geo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    copy_layers("strasbourg-kehl")
     rows = load_csv("city_workspaces/strasbourg-kehl/spatial/district_values.csv")
     return areas, rows
 
@@ -631,27 +632,83 @@ def load_districts(city_id, filename="districts.geojson"):
     out = OUT_DIR / "cities" / city_id
     out.mkdir(parents=True, exist_ok=True)
     (out / "areas.geojson").write_text(json.dumps(geo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    copy_layers(city_id)
     rows = load_csv(f"city_workspaces/{city_id}/spatial/district_values.csv")
     return areas, rows
+
+
+def copy_layers(city_id):
+    """Copy a city's real-city detail layers (tools/fetch_city_layers.py,
+    tools/fetch_city_twin.py) next to the seed, as load_amsterdam_districts
+    does for Amsterdam. No layers in the workspace, no copy."""
+    layers = ROOT / "city_workspaces" / city_id / "spatial" / "layers"
+    if layers.exists():
+        dest = OUT_DIR / "cities" / city_id / "layers"
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(layers, dest)
+
+
+def city_layers_geo(city_id):
+    """The geo.layers block for a city, built from the layer files its
+    workspace actually holds (the engines treat every entry as optional).
+    None when the city has no layers yet."""
+    layers = ROOT / "city_workspaces" / city_id / "spatial" / "layers"
+    if not layers.exists():
+        return None
+    base = f"data/cities/{city_id}/layers"
+    out = {}
+    for key, rel in (("parks", "parks.geojson"), ("transit", "transit.geojson"),
+                     ("stations", "stations.geojson"), ("stops", "stops.json"),
+                     ("roads", "twin/roads.json"), ("water", "twin/water.json"),
+                     ("green", "twin/green.json"), ("basemap", "twin/basemap.json")):
+        if (layers / rel).exists():
+            out[key] = f"{base}/{rel}"
+    if (layers / "buildings").is_dir() and any((layers / "buildings").glob("*.json")):
+        out["buildings"] = f"{base}/buildings/{{id}}.json"
+    return out or None
+
+
+def overlay_city_values(city_id, city_rows):
+    """Merge a city's city_values.csv (figures that exist for the city only,
+    e.g. road traffic deaths) into its city rows, for the periods the city
+    already runs — the merge Amsterdam's branch does by hand behind its
+    SEED_CITY_ONLY_VALUES flag, on by default for the later cities."""
+    path = ROOT / "city_workspaces" / city_id / "city_values.csv"
+    if not path.exists():
+        return
+    for r in load_csv(path.relative_to(ROOT).as_posix()):
+        if r["period"] in city_rows:
+            city_rows[r["period"]] = [x for x in city_rows[r["period"]] if x["variable_id"] != r["variable_id"]]
+            city_rows[r["period"]].append({**r, "last_updated": f"{r['period']}-12-31"})
 
 
 def aggregate_district_rows(district_rows):
     """City-wide value rows (submission-CSV shape) from district rows, for the cities
     built by build_extra_city: sums per variable, quality the worst of the inputs,
-    as in Amsterdam."""
+    as in Amsterdam. PM2.5 is the exception, as in aggregate_city_rows: the
+    population-weighted mean of the districts (the SDG 11.6.2 convention)."""
     rank = {"validated": 0, "estimated": 1, "pending": 2}
     by_var = {}
     for r in district_rows:
         by_var.setdefault(r["variable_id"], []).append(r)
+    pop = {r["area_id"]: float(r["value"]) for r in by_var.get("VAR_POP_TOTAL", [])}
     rows = []
     for vid, rs in by_var.items():
-        value = sum(float(r["value"]) for r in rs)
+        if vid == "VAR_PM25_ANNUAL":
+            weights = [pop.get(r["area_id"], 0.0) for r in rs]
+            vals = [float(r["value"]) for r in rs]
+            value = sum(v * w for v, w in zip(vals, weights)) / sum(weights) if sum(weights) else sum(vals) / len(vals)
+            source = f"Population-weighted mean of {len(rs)} districts — ACAG SatPM2.5 V6.GL.03"
+        else:
+            value = sum(float(r["value"]) for r in rs)
+            source = f"Sum of {len(rs)} districts (Urban Observatory)"
         quality = max((r["quality_status"] for r in rs), key=lambda q: rank.get(q, 3))
         rows.append({
             "variable_id": vid,
             "value": str(round(value, 4)),
             "quality_status": quality,
-            "source": f"Sum of {len(rs)} districts (Urban Observatory)",
+            "source": source,
             "last_updated": f"{rs[0]['period']}-12-31",
         })
     return rows
@@ -666,11 +723,26 @@ def aggregate_strasbourg_kehl_rows(district_rows):
     by_var = {}
     for r in district_rows:
         by_var.setdefault(r["variable_id"], []).append(r)
+    pop = {r["area_id"]: float(r["value"]) for r in by_var.get("VAR_POP_TOTAL", [])}
     rows = []
     for vid, rs in by_var.items():
+        banks = {"Kehl" if r["area_id"].startswith("KH") else "Strasbourg" for r in rs}
+        if vid == "VAR_PM25_ANNUAL":
+            # the SDG 11.6.2 convention, as in Amsterdam: the air people breathe
+            weights = [pop.get(r["area_id"], 0.0) for r in rs]
+            vals = [float(r["value"]) for r in rs]
+            value = sum(v * w for v, w in zip(vals, weights)) / sum(weights) if sum(weights) else sum(vals) / len(vals)
+            quality = max((r["quality_status"] for r in rs), key=lambda q: rank.get(q, 3))
+            rows.append({
+                "variable_id": vid,
+                "value": str(round(value, 4)),
+                "quality_status": quality,
+                "source": f"Population-weighted mean of {len(rs)} districts — ACAG SatPM2.5 V6.GL.03",
+                "last_updated": f"{rs[0]['period']}-12-31",
+            })
+            continue
         value = sum(float(r["value"]) for r in rs)
         quality = max((r["quality_status"] for r in rs), key=lambda q: rank.get(q, 3))
-        banks = {"Kehl" if r["area_id"].startswith("KH") else "Strasbourg" for r in rs}
         if banks == {"Strasbourg", "Kehl"}:
             source = f"Sum of {len(rs)} districts on both banks of the Rhine (Urban Observatory)"
         elif banks == {"Kehl"}:
@@ -866,10 +938,14 @@ def build_extra_city(cfg, starter_ids, indicators_by_id, variables, owners):
         },
     }
     areas, district_rows = load_districts(cfg["id"], cfg.get("boundaries", "districts.geojson"))
+    layers_geo = city_layers_geo(cfg["id"])
+    if layers_geo:
+        profile["geo"]["layers"] = layers_geo
     city_rows = {
         period: aggregate_district_rows([r for r in district_rows if r["period"] == period])
         for period in sorted({r["period"] for r in district_rows})
     }
+    overlay_city_values(cfg["id"], city_rows)
     latest = max(city_rows)
     profile["population"] = next(
         (round(float(r["value"])) for r in city_rows[latest] if r["variable_id"] == "VAR_POP_TOTAL"), None)
@@ -1096,11 +1172,15 @@ def build_seed(indicators, targets, variables, owners):
                 "center": [7.81, 48.565], "zoom": 11,
             },
     }
+    sk_layers_geo = city_layers_geo("strasbourg-kehl")
+    if sk_layers_geo:
+        sk_profile["geo"]["layers"] = sk_layers_geo
     sk_areas, sk_district_rows = load_strasbourg_kehl_districts()
     sk_city_rows = {
         period: aggregate_strasbourg_kehl_rows([r for r in sk_district_rows if r["period"] == period])
         for period in sorted({r["period"] for r in sk_district_rows})
     }
+    overlay_city_values("strasbourg-kehl", sk_city_rows)
     sk_latest = max(sk_city_rows)
     sk_profile["population"] = next(
         (round(float(r["value"])) for r in sk_city_rows[sk_latest] if r["variable_id"] == "VAR_POP_TOTAL"), None)
@@ -1278,7 +1358,45 @@ def strasbourg_kehl_sources_tail():
                           "data.strasbourg.eu under the Licence Ouverte 2.0, and the same terms apply to the Strasbourg part "
                           "of this copy: https://www.etalab.gouv.fr/licence-ouverte-open-licence", 78,
                           break_long_words=False, break_on_hyphens=False),
-            "", "  cities/strasbourg-kehl/areas.geojson", ""]
+            "", "  cities/strasbourg-kehl/areas.geojson", *osm_layer_files("strasbourg-kehl"), ""]
+
+
+def osm_layer_files(city_id):
+    """The SOURCES.txt lines naming a city's OpenStreetMap-derived layer
+    files, for the files the city actually ships."""
+    layers = ROOT / "city_workspaces" / city_id / "spatial" / "layers"
+    if not layers.exists():
+        return []
+    files = []
+    for rel in ("parks.geojson", "transit.geojson", "stations.geojson", "stops.json"):
+        if (layers / rel).exists():
+            files.append(f"  cities/{city_id}/layers/{rel}")
+    if (layers / "buildings").is_dir() and any((layers / "buildings").glob("*.json")):
+        files.append(f"  cities/{city_id}/layers/buildings/")
+    if (layers / "twin").is_dir() and any((layers / "twin").glob("*.json")):
+        files.append(f"  cities/{city_id}/layers/twin/")
+    return files
+
+
+def osm_layers_block(city_id):
+    """The OpenStreetMap credit block for a city's detail layers (the same
+    block amsterdam_sources_tail writes by hand), listing the layer files the
+    city actually ships. Empty when the city has no layers."""
+    files = osm_layer_files(city_id)
+    if not files:
+        return []
+    bar = "-" * 78
+    return ["", bar, "Files made from OpenStreetMap", bar, "",
+            textwrap.fill("Contains information from OpenStreetMap, which is made available under the Open Database License "
+                          "(ODbL) 1.0. (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright. "
+                          "The data files below are extracts of that database and are available under the same license: "
+                          "https://opendatacommons.org/licenses/odbl/1-0/", 78, break_long_words=False, break_on_hyphens=False),
+            "",
+            *files,
+            "",
+            "Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap",
+            "  https://openfreemap.org  https://openmaptiles.org",
+            "  https://www.openstreetmap.org/copyright", ""]
 
 
 def census_sources_tail(city_id):
@@ -1290,7 +1408,7 @@ def census_sources_tail(city_id):
                           "TIGER/Line files. Census Bureau data is public domain; the Bureau asks that "
                           "it be cited as the source: https://www.census.gov/about/policies/open-data.html", 78,
                           break_long_words=False, break_on_hyphens=False),
-            "", f"  cities/{city_id}/areas.geojson", ""]
+            "", f"  cities/{city_id}/areas.geojson", *osm_layers_block(city_id), ""]
 
 
 def osm_sources_tail(city_id, note):
@@ -1304,7 +1422,7 @@ def osm_sources_tail(city_id, note):
                           "(ODbL) 1.0. (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright. "
                           "The data files below are extracts of that database and are available under the same license: "
                           "https://opendatacommons.org/licenses/odbl/1-0/", 78, break_long_words=False, break_on_hyphens=False),
-            "", f"  cities/{city_id}/areas.geojson", ""]
+            "", f"  cities/{city_id}/areas.geojson", *osm_layer_files(city_id), ""]
 
 
 def main():

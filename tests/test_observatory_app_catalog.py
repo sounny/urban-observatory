@@ -176,6 +176,42 @@ class TestCatalog(unittest.TestCase):
         self.assertIsNotNone(area)
         self.assertGreater(pop / area, 0)
 
+    def test_workspace_layers_ship_with_the_seed(self):
+        """A city whose workspace holds detail layers ships them in the seed:
+        geo.layers names files that exist next to the seed, and the buildings
+        template resolves for at least one district."""
+        import csv as _csv
+        for c in self.seed["cities"]:
+            ws_layers = ROOT / "city_workspaces" / c["id"] / "spatial" / "layers"
+            if not ws_layers.exists():
+                continue
+            layers = c["geo"].get("layers")
+            self.assertIsNotNone(layers, f"{c['id']}: workspace has layers but the seed ships none")
+            for key, url in layers.items():
+                if key == "buildings":
+                    ids = [a["id"] for a in c["areas"]]
+                    hits = [i for i in ids if (APP_DIR / url.replace("{id}", i)).is_file()]
+                    self.assertTrue(hits, f"{c['id']}: buildings template resolves for no district")
+                else:
+                    self.assertTrue((APP_DIR / url).is_file(), f"{c['id']}: {key} -> {url} missing")
+
+    def test_city_only_values_match_their_workspace_file(self):
+        """Figures that exist for a city only (city_values.csv, e.g. road
+        traffic deaths) reach the seed's city values unchanged."""
+        import csv as _csv
+        for c in self.seed["cities"]:
+            path = ROOT / "city_workspaces" / c["id"] / "city_values.csv"
+            if not path.is_file() or c["id"] == "amsterdam":
+                continue  # Amsterdam keeps its city-only figures out of the seed on purpose
+            with open(path, encoding="utf-8") as fh:
+                for r in _csv.DictReader(fh):
+                    if r["period"] not in c["values"]:
+                        continue
+                    rec = c["values"][r["period"]]["city"].get(r["variable_id"])
+                    self.assertIsNotNone(rec, f"{c['id']}: {r['variable_id']} {r['period']} not in the seed")
+                    self.assertEqual(rec["value"], float(r["value"]),
+                                     f"{c['id']}: {r['variable_id']} {r['period']} differs from city_values.csv")
+
 
 if __name__ == "__main__":
     unittest.main()

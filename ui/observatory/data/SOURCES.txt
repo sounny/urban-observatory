@@ -260,7 +260,7 @@ Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2026-12-30. The site's MIT license does not cover this
+the providers' pages on 2027-01-01. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -276,7 +276,7 @@ Socle workbook 2021, population and households by district, 2021
   Address       https://sig.strasbourg.eu/datastrasbourg/socle_indicateurs_quartiers_elus_2021/socle_indicateurs_QuartiersElus_2021_OD.xlsx
   Page          https://data.strasbourg.eu/explore/dataset/socle_indicateurs_quartiers_elus_2021/information/
   Retrieved     2026-12-30
-  Compared      with the provider on 2026-12-30: All 40 extracted figures
+  Compared      with the provider on 2027-01-01: All 40 extracted figures
                 (population and households, 20 districts) match the workbook
                 totals; the Strasbourg column reads 291,313 on every sheet
   License       Licence Ouverte 2.0 (Etalab),
@@ -295,7 +295,7 @@ Socle workbook 2022, population and households by district, 2022
   Address       https://sig.strasbourg.eu/datastrasbourg/socle_indicateurs_quartiers_elus_2022/socle_indicateurs_socio_demo_QuartiersElus_2022_OD.xlsx
   Page          https://data.strasbourg.eu/explore/dataset/socle_indicateurs_quartiers_elus_2022/information/
   Retrieved     2026-12-30
-  Compared      with the provider on 2026-12-30: All 40 extracted figures
+  Compared      with the provider on 2027-01-01: All 40 extracted figures
                 (population and households, 20 districts) match the workbook
                 totals; the Strasbourg column reads 291,709 on every sheet
   License       Licence Ouverte 2.0 (Etalab),
@@ -360,9 +360,92 @@ Kehl municipality and Ortsteil boundaries, 2026
                 Kernstadt. The OpenStreetMap outline measures 75.05 km2
                 against the official 75.07 km2.
 
+Public transport stops
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          poi: bus, railway, ferry_terminal
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          The network at download time, in the 31 districts and up to
+                1.2 km around them, applied to every year: 939 bus, 175 tram
+                and 5 rail stops.
+
+Building footprints with heights
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          building (render_height)
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          51,950 buildings in the 31 districts; heights from the
+                OpenStreetMap height tag or 6 m where absent, as in
+                Amsterdam's layer tool.
+
+Public green space polygons
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          landcover: park, recreation_ground, village_green, wood, large
+                grass
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          805 public-green polygons after merging and clipping to the
+                districts, at the same thresholds as Amsterdam's.
+
+Annual mean PM2.5 on a 0.01 degree grid, 2021-2022
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25 annual mean, 0.01 degree grid
+  Address       https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/EU/
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2027-01-01
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://creativecommons.org/licenses/by/4.0/
+  Note          A modelled estimate from satellite aerosol optical depth, a
+                chemical transport model and ground monitors; no published
+                national 1 km grid covers Strasbourg and Kehl as RIVM's covers
+                Amsterdam, so this is the peer-reviewed global product at the
+                same grain.
+
+Road injury accidents and their fatalities, by commune, 2021-2022
+  Provider      ONISR (Observatoire national interministériel de la sécurité
+                routière)
+  Dataset       BAAC — bases de données annuelles des accidents corporels de
+                la circulation routière
+  Code          carcteristiques + usagers, grav 2
+  Address       https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2024/
+  Page          https://www.securite-routiere.gouv.fr/
+  Retrieved     2027-01-01
+  License       Licence Ouverte 2.0 (Etalab),
+                https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Confirmed at  https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Note          Deaths are counted from the usagers file (grav = 2) for
+                accidents located in the commune of Strasbourg (67482). Kehl's
+                deaths are not published at city level, so no Kehl figure is
+                added.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Sum of the OpenStreetMap
+                public-green polygons (parks, recreation grounds, woods, large
+                lawns) inside the district, measured in a local metric plane;
+                today's network applied to every year.
+  Whole city    computed by the Urban Observatory. Sum of the districts.
+  From          Public green space polygons
 
 Total households (VAR_HOUSEHOLDS_TOTAL)
   Districts     computed by the Urban Observatory. Strasbourg districts: the
@@ -375,6 +458,27 @@ Total households (VAR_HOUSEHOLDS_TOTAL)
   From          Socle workbook 2021, population and households by district;
                 Socle workbook 2022, population and households by district;
                 Private households per 100 m grid cell
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Area-weighted mean of the
+                ACAG annual grid cells (0.01 degree) under the district.
+  Whole city    computed by the Urban Observatory. Population-weighted mean of
+                the districts, the SDG 11.6.2 convention.
+  From          Annual mean PM2.5 on a 0.01 degree grid
+
+Population with convenient public transport access (VAR_POP_PT_ACCESS)
+  Districts     computed by the Urban Observatory. District population
+                distributed over its buildings by volume; the share within 500
+                m of a bus or tram stop or 1,000 m of a rail station, times
+                the district's published population. Straight-line distance
+                and today's stop network, so an estimate, close to SDG 11.2.1
+                but not its method.
+  Whole city    computed by the Urban Observatory. Sum of the district
+                estimates.
+  From          Public transport stops; Building footprints with heights;
+                Socle workbook 2021, population and households by district;
+                Socle workbook 2022, population and households by district;
+                Census population per 100 m grid cell
 
 Total urban population (VAR_POP_TOTAL)
   Districts     computed by the Urban Observatory. Strasbourg districts: the
@@ -391,6 +495,15 @@ Total urban population (VAR_POP_TOTAL)
   From          Socle workbook 2021, population and households by district;
                 Socle workbook 2022, population and households by district;
                 Census population per 100 m grid cell
+
+Road traffic fatalities (VAR_TRAFFIC_FATALITIES)
+  Districts     published by the provider. Not published per district; the
+                figure exists for the commune of Strasbourg as a whole only.
+  Whole city    published by the provider. Count of people killed (usagers,
+                grav = 2) in BAAC accidents located in the commune of
+                Strasbourg (67482). Kehl's deaths are not published at city
+                level and are not included.
+  From          Road injury accidents and their fatalities, by commune
 
 Urban area (VAR_URBAN_AREA_SQKM)
   Districts     computed by the Urban Observatory. Geodesic area of the
@@ -436,6 +549,12 @@ same terms apply to the Strasbourg part of this copy:
 https://www.etalab.gouv.fr/licence-ouverte-open-licence
 
   cities/strasbourg-kehl/areas.geojson
+  cities/strasbourg-kehl/layers/parks.geojson
+  cities/strasbourg-kehl/layers/transit.geojson
+  cities/strasbourg-kehl/layers/stations.geojson
+  cities/strasbourg-kehl/layers/stops.json
+  cities/strasbourg-kehl/layers/buildings/
+  cities/strasbourg-kehl/layers/twin/
 
 Sources of the Austin Metro data
 Urban Observatory, https://obs.autos
