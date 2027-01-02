@@ -944,6 +944,28 @@ EXTRA_CITY_CONFIGS = [
         "sources_tail": "licence-ouverte",
         "sources_tail_note": "The district boundaries are the arrondissements of the Ville de Paris, published on Paris Open Data under the Licence Ouverte 2.0: https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
     },
+    {
+        "id": "casablanca",
+        "name_ar": "الدار البيضاء",
+        "name_en": "Casablanca",
+        "country_ar": "المغرب",
+        "country_en": "Morocco",
+        "period": "2024",
+        "center": [-7.59, 33.59], "zoom": 11,
+        "boundaries": "districts.geojson",
+        "owner_map": {
+            "OWNER_NATIONAL_STATISTICS": "hcp",
+            "OWNER_MUNICIPAL_PLANNING": "agence_urbaine_casablanca",
+            "OWNER_TRANSPORT_AUTHORITY": "casa_transport",
+            "OWNER_ENVIRONMENT_AUTHORITY": "ored_casablanca_settat",
+            "OWNER_WATER_UTILITY": "srm_casablanca_settat",
+            "OWNER_WASTE_AUTHORITY": "commune_casablanca",
+            "OWNER_SERVICE_DELIVERY_UNIT": "commune_casablanca",
+        },
+        "sources_heading": "Sources of the Casablanca data",
+        "sources_tail": "osm",
+        "sources_tail_note": "The district boundaries are the administrative limits of the 16 arrondissements of the commune of Casablanca as mapped in OpenStreetMap; Morocco publishes no open official boundary file for these units that this project could obtain.",
+    },
 ]
 
 

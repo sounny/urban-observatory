@@ -2468,3 +2468,231 @@ Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap
   https://openfreemap.org  https://openmaptiles.org
   https://www.openstreetmap.org/copyright
 
+
+Sources of the Casablanca data
+Urban Observatory, https://obs.autos
+
+Where the numbers and map layers in this folder come from, under which
+license, and which values the Urban Observatory computed. Licenses checked on
+the providers' pages on 2027-01-02. The site's MIT license does not cover this
+data. The same list, in Arabic and English:
+https://obs.autos/?lang=en#/sources
+
+------------------------------------------------------------------------------
+Inputs
+------------------------------------------------------------------------------
+
+Legal population from the RGPH 2024 census results (Excel file), 2024
+  Provider      Haut-Commissariat au Plan (HCP)
+  Dataset       Population legale du Royaume du Maroc selon les resultats du
+                RGPH 2024, format EXCEL
+  Code          RGPH 2024, decret 2.24.1009
+  Address       https://www.hcp.ma/file/242341/
+  Page          https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: All 16 district figures match
+                the printed table; the 16 arrondissements sum exactly to the
+                Commune de Casablanca row (3,215,935 people, 909,228
+                households), and Moroccans plus foreigners equal the
+                population on every row used.
+  License       Haut-Commissariat au Plan, open publication with attribution,
+                https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Confirmed at  https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Note          The official table fixed by decree 2.24.1009: population and
+                households by commune and arrondissement. The figures are read
+                from the HCP's own file, not from any secondary compilation.
+
+Legal population from the RGPH 2014 census results (PDF file), 2014
+  Provider      Haut-Commissariat au Plan (HCP)
+  Dataset       Recensement General de la Population et de l'Habitat de 2014:
+                Population Legale du Maroc (PDF, 136 pages)
+  Code          RGPH 2014, population legale
+  Address       https://www.hcp.ma/file/230037/
+  Page          https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: Every row used satisfies
+                Moroccans plus foreigners equals population; the 16
+                arrondissements plus Mechouar de Casablanca sum to 3,359,818,
+                the printed Prefecture de Casablanca total for 2014, so the 16
+                alone are the commune frame (3,357,173).
+  License       Haut-Commissariat au Plan, open publication with attribution,
+                https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Confirmed at  https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Note          The official 2014 table as a PDF; the 16 units' rows were
+                extracted with a layout-preserving text conversion and checked
+                arithmetically inside the fetch script.
+
+Arrondissement boundaries in OpenStreetMap, 2027
+  Provider      OpenStreetMap contributors
+  Dataset       OpenStreetMap administrative boundaries, read through the
+                Overpass API
+  Code          OSM relations 2801287, 2801343, 2801372, 2801402, 2801406,
+                2801410, 2801415, 2801442, 2801452, 2801453, 2801457, 2801458,
+                2801460, 2801461, 2801474, 4743250
+  Address       https://www.openstreetmap.org/copyright
+  Page          https://overpass-api.de/
+  Retrieved     2027-01-02
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          Morocco publishes no open official boundary file for these
+                units that this project could obtain, so the boundaries come
+                from OpenStreetMap and the district areas computed from them
+                are labelled estimated.
+
+Public transport stops
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          poi: bus, railway, ferry_terminal
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-02
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          The network at download time, in the 16 districts and up to
+                1.2 km around them, applied to every year: 1,788 stops (1,558
+                bus, 218 tram, 11 rail, 1 ferry).
+
+Building footprints with heights
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          building (render_height)
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-02
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          51,778 buildings in the 16 districts; heights from the
+                OpenStreetMap height tag or 6 m where absent, as in
+                Amsterdam's layer tool.
+
+Public green space polygons
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          landcover: park, recreation_ground, village_green, wood, large
+                grass
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-02
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          296 public-green polygons after merging and clipping to the
+                districts, at the same thresholds as Amsterdam's.
+
+Annual mean PM2.5 on a 0.01 degree grid, 2014-2024
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25 annual mean, 0.01 degree grid
+  Address       https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/AF/
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2027-01-02
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://creativecommons.org/licenses/by/4.0/
+  Note          A modelled estimate from satellite aerosol optical depth, a
+                chemical transport model and ground monitors; no published
+                national 1 km grid covers Casablanca as RIVM's covers
+                Amsterdam, so this is the peer-reviewed global product at the
+                same grain.
+
+------------------------------------------------------------------------------
+Published or computed
+------------------------------------------------------------------------------
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Sum of the OpenStreetMap
+                public-green polygons (parks, recreation grounds, woods, large
+                lawns) inside the district, measured in a local metric plane;
+                today's network applied to every year.
+  Whole city    computed by the Urban Observatory. Sum of the districts.
+  From          Public green space polygons
+
+Total households (VAR_HOUSEHOLDS_TOTAL)
+  Districts     published by the provider. The legal household count published
+                by the HCP for each arrondissement in the 2014 and 2024
+                censuses, taken unchanged.
+  Whole city    computed by the Urban Observatory. Sum of the 16 districts
+                shown; the frame is the commune de Casablanca, as this
+                registry defines it.
+  From          Legal population from the RGPH 2014 census results (PDF file);
+                Legal population from the RGPH 2024 census results (Excel
+                file)
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Area-weighted mean of the
+                ACAG annual grid cells (0.01 degree) under the district.
+  Whole city    computed by the Urban Observatory. Population-weighted mean of
+                the districts, the SDG 11.6.2 convention.
+  From          Annual mean PM2.5 on a 0.01 degree grid
+
+Population with convenient public transport access (VAR_POP_PT_ACCESS)
+  Districts     computed by the Urban Observatory. District population
+                distributed over its buildings by volume; the share within 500
+                m of a bus or tram stop or 1,000 m of a rail, metro or ferry
+                stop, times the district's published census population.
+                Straight-line distance and today's stop network, so an
+                estimate, close to SDG 11.2.1 but not its method.
+  Whole city    computed by the Urban Observatory. Sum of the district
+                estimates.
+  From          Public transport stops; Building footprints with heights;
+                Legal population from the RGPH 2014 census results (PDF file);
+                Legal population from the RGPH 2024 census results (Excel
+                file)
+
+Total urban population (VAR_POP_TOTAL)
+  Districts     published by the provider. The legal population published by
+                the HCP for each arrondissement in the 2014 and 2024 censuses,
+                taken unchanged. No grid allocation and no estimation.
+  Whole city    computed by the Urban Observatory. Sum of the 16 districts
+                shown; the frame is the commune de Casablanca, asserted equal
+                to the printed Commune de Casablanca row of the RGPH 2024
+                table (3,215,935 people in 2024). The prefecture total
+                (3,218,036 in 2024) also includes the separate commune of
+                Mechouar de Casablanca, which is not a district here.
+  From          Legal population from the RGPH 2014 census results (PDF file);
+                Legal population from the RGPH 2024 census results (Excel
+                file)
+
+Urban area (VAR_URBAN_AREA_SQKM)
+  Districts     computed by the Urban Observatory. Geodesic area of the
+                district perimeter in OpenStreetMap. The boundaries are
+                community data, not an official file, so the value is
+                estimated.
+  Whole city    computed by the Urban Observatory. Sum of the district areas.
+  From          Arrondissement boundaries in OpenStreetMap
+
+------------------------------------------------------------------------------
+Comparing years
+------------------------------------------------------------------------------
+
+The two periods are complete censuses ten years apart (RGPH 2014 and RGPH
+2024), not overlapping survey windows, so a change between them is real growth
+or decline over the decade. The 16 arrondissements are the same at both
+censuses; the frame is the commune de Casablanca in both periods, and the
+separate enclaved commune of Mechouar de Casablanca is not a district in
+either period, so the frame is like for like.
+
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+The district boundaries are the administrative limits of the 16
+arrondissements of the commune of Casablanca as mapped in OpenStreetMap;
+Morocco publishes no open official boundary file for these units that this
+project could obtain.
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The data files below are extracts of
+that database and are available under the same license:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/casablanca/areas.geojson
+  cities/casablanca/layers/parks.geojson
+  cities/casablanca/layers/transit.geojson
+  cities/casablanca/layers/stations.geojson
+  cities/casablanca/layers/stops.json
+  cities/casablanca/layers/buildings/
+  cities/casablanca/layers/twin/

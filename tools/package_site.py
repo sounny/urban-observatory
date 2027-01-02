@@ -30,7 +30,7 @@ REQUIRED = [
     "index.html", "netlify.toml", "_redirects", "js/app.js", "data/catalog.bin", "data/seed_workspace.json",
     # the license, the notices the vendored code and fonts ask for, and where every figure comes from:
     # a copy of the site is not complete without them
-    "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "data/sources.json", "data/sources_strasbourg-kehl.json", "data/sources_austin.json", "data/sources_houston.json", "data/sources_dfw.json", "data/sources_marrakech.json", "data/sources_gainesville.json", "data/sources_paris.json", "data/SOURCES.txt",
+    "LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "data/sources.json", "data/sources_strasbourg-kehl.json", "data/sources_austin.json", "data/sources_houston.json", "data/sources_dfw.json", "data/sources_marrakech.json", "data/sources_gainesville.json", "data/sources_paris.json", "data/sources_casablanca.json", "data/SOURCES.txt",
     "assets/fonts/Cairo-OFL.txt", "assets/fonts/Inter-OFL.txt",
     "vendor/three/LICENSE", "vendor/maplibre-gl/LICENSE.txt",
 ]

@@ -1,0 +1,130 @@
+{
+  "indicator_variable": "VAR_POP_PT_ACCESS",
+  "method": {
+    "standard": "SDG 11.2.1 (UN-Habitat): population within 500 m of low-capacity (bus, tram) or 1,000 m of high-capacity (metro, rail, ferry) public transport",
+    "distance": "straight-line (Euclidean) from building centroid to stop \u2014 the official method uses the walking network",
+    "population_weighting": "district population distributed over its buildings by volume (footprint area \u00d7 height, OpenStreetMap); residential use is not distinguished",
+    "stops": "OpenStreetMap via OpenFreeMap vector tiles (z14), today's network applied to every year",
+    "quality": "estimated"
+  },
+  "stops": {
+    "bus": 1558,
+    "tram": 218,
+    "rail": 11,
+    "ferry": 1
+  },
+  "districts": {
+    "CAS01": {
+      "share": 0.8555,
+      "share_low_capacity": 0.8555,
+      "share_high_capacity": 0.0,
+      "buildings": 5696,
+      "volume_m3": 16622389
+    },
+    "CAS02": {
+      "share": 0.9905,
+      "share_low_capacity": 0.9881,
+      "share_high_capacity": 0.1475,
+      "buildings": 9497,
+      "volume_m3": 24409037
+    },
+    "CAS03": {
+      "share": 0.979,
+      "share_low_capacity": 0.9575,
+      "share_high_capacity": 0.2562,
+      "buildings": 2772,
+      "volume_m3": 14327802
+    },
+    "CAS04": {
+      "share": 1.0,
+      "share_low_capacity": 1.0,
+      "share_high_capacity": 0.084,
+      "buildings": 1017,
+      "volume_m3": 5815549
+    },
+    "CAS05": {
+      "share": 1.0,
+      "share_low_capacity": 1.0,
+      "share_high_capacity": 0.3409,
+      "buildings": 1284,
+      "volume_m3": 3136052
+    },
+    "CAS06": {
+      "share": 0.9884,
+      "share_low_capacity": 0.9884,
+      "share_high_capacity": 0.0974,
+      "buildings": 1805,
+      "volume_m3": 12120804
+    },
+    "CAS07": {
+      "share": 1.0,
+      "share_low_capacity": 1.0,
+      "share_high_capacity": 0.5903,
+      "buildings": 911,
+      "volume_m3": 6692124
+    },
+    "CAS08": {
+      "share": 1.0,
+      "share_low_capacity": 1.0,
+      "share_high_capacity": 0.1662,
+      "buildings": 841,
+      "volume_m3": 2028540
+    },
+    "CAS09": {
+      "share": 0.9696,
+      "share_low_capacity": 0.957,
+      "share_high_capacity": 0.0916,
+      "buildings": 9508,
+      "volume_m3": 20329009
+    },
+    "CAS10": {
+      "share": 0.9074,
+      "share_low_capacity": 0.897,
+      "share_high_capacity": 0.1767,
+      "buildings": 7526,
+      "volume_m3": 19598573
+    },
+    "CAS11": {
+      "share": 0.764,
+      "share_low_capacity": 0.764,
+      "share_high_capacity": 0.1111,
+      "buildings": 1054,
+      "volume_m3": 9749005
+    },
+    "CAS12": {
+      "share": 0.8754,
+      "share_low_capacity": 0.8754,
+      "share_high_capacity": 0.0,
+      "buildings": 4744,
+      "volume_m3": 15159880
+    },
+    "CAS13": {
+      "share": 1.0,
+      "share_low_capacity": 1.0,
+      "share_high_capacity": 0.0,
+      "buildings": 552,
+      "volume_m3": 1787791
+    },
+    "CAS14": {
+      "share": 0.9795,
+      "share_low_capacity": 0.9795,
+      "share_high_capacity": 0.0,
+      "buildings": 1311,
+      "volume_m3": 3259348
+    },
+    "CAS15": {
+      "share": 0.9912,
+      "share_low_capacity": 0.9912,
+      "share_high_capacity": 0.0,
+      "buildings": 1867,
+      "volume_m3": 6609924
+    },
+    "CAS16": {
+      "share": 1.0,
+      "share_low_capacity": 1.0,
+      "share_high_capacity": 0.0,
+      "buildings": 1393,
+      "volume_m3": 2696771
+    }
+  }
+}

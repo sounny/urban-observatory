@@ -63,6 +63,7 @@ CITIES = {
     "marrakech": {"boundaries": "districts.geojson", "scope": "all"},
     "gainesville": {"boundaries": "districts.geojson", "scope": "places"},
     "paris": {"boundaries": "districts.geojson", "scope": "all"},
+    "casablanca": {"boundaries": "districts.geojson", "scope": "all"},
 }
 
 
