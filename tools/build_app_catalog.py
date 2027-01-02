@@ -986,6 +986,28 @@ EXTRA_CITY_CONFIGS = [
         },
         "sources_heading": "Sources of the Orlando Metro data",
     },
+    {
+        "id": "rabat",
+        "name_ar": "الرباط",
+        "name_en": "Rabat",
+        "country_ar": "المغرب",
+        "country_en": "Morocco",
+        "period": "2024",
+        "center": [-6.85, 34.01], "zoom": 11,
+        "boundaries": "districts.geojson",
+        "owner_map": {
+            "OWNER_NATIONAL_STATISTICS": "hcp",
+            "OWNER_MUNICIPAL_PLANNING": "agence_urbaine_rabat_sale",
+            "OWNER_TRANSPORT_AUTHORITY": "str_rabat_sale",
+            "OWNER_ENVIRONMENT_AUTHORITY": "ored_rabat_sale_kenitra",
+            "OWNER_WATER_UTILITY": "redal",
+            "OWNER_WASTE_AUTHORITY": "commune_rabat",
+            "OWNER_SERVICE_DELIVERY_UNIT": "commune_rabat",
+        },
+        "sources_heading": "Sources of the Rabat data",
+        "sources_tail": "osm",
+        "sources_tail_note": "The district boundaries are the administrative limits of the 5 arrondissements of the commune of Rabat as mapped in OpenStreetMap; Morocco publishes no open official boundary file for these units that this project could obtain.",
+    },
 ]
 
 

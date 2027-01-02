@@ -56,6 +56,7 @@ REGION = {
     "paris": "EU",
     "casablanca": "AF",
     "orlando": "NA",
+    "rabat": "AF",
 }
 SOURCE = "ACAG SatPM2.5 V6.GL.03 {year} — annual mean PM2.5, 0.01° grid; area-weighted mean over the district"
 

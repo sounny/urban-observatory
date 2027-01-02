@@ -164,7 +164,7 @@ class TestCatalog(unittest.TestCase):
         """The fictional Demo (sandbox) city was dropped 1 Jan 2027: real cities only."""
         ids = [c["id"] for c in self.seed["cities"]]
         self.assertNotIn("demo_city", ids)
-        self.assertEqual(len(ids), 10, f"expected the 10 real cities, got {ids}")
+        self.assertEqual(len(ids), 11, f"expected the 11 real cities, got {ids}")
 
     def test_seed_city_computes(self):
         """Re-implement the engine's core rule: a real city's density must compute."""

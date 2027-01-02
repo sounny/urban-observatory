@@ -1,0 +1,53 @@
+{
+  "indicator_variable": "VAR_POP_PT_ACCESS",
+  "method": {
+    "standard": "SDG 11.2.1 (UN-Habitat): population within 500 m of low-capacity (bus, tram) or 1,000 m of high-capacity (metro, rail, ferry) public transport",
+    "distance": "straight-line (Euclidean) from building centroid to stop \u2014 the official method uses the walking network",
+    "population_weighting": "district population distributed over its buildings by volume (footprint area \u00d7 height, OpenStreetMap); residential use is not distinguished",
+    "stops": "OpenStreetMap via OpenFreeMap vector tiles (z14), today's network applied to every year",
+    "quality": "estimated"
+  },
+  "stops": {
+    "bus": 460,
+    "rail": 4,
+    "tram": 58,
+    "ferry": 6
+  },
+  "districts": {
+    "RAB01": {
+      "share": 0.9297,
+      "share_low_capacity": 0.928,
+      "share_high_capacity": 0.2769,
+      "buildings": 7916,
+      "volume_m3": 26419594
+    },
+    "RAB02": {
+      "share": 0.9008,
+      "share_low_capacity": 0.9008,
+      "share_high_capacity": 0.0,
+      "buildings": 1391,
+      "volume_m3": 2275262
+    },
+    "RAB03": {
+      "share": 0.9945,
+      "share_low_capacity": 0.9689,
+      "share_high_capacity": 0.6697,
+      "buildings": 6307,
+      "volume_m3": 19498033
+    },
+    "RAB04": {
+      "share": 0.4665,
+      "share_low_capacity": 0.4665,
+      "share_high_capacity": 0.0,
+      "buildings": 6240,
+      "volume_m3": 14537086
+    },
+    "RAB05": {
+      "share": 0.9849,
+      "share_low_capacity": 0.9849,
+      "share_high_capacity": 0.0851,
+      "buildings": 4851,
+      "volume_m3": 11820199
+    }
+  }
+}
