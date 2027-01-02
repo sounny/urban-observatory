@@ -2696,3 +2696,362 @@ https://opendatacommons.org/licenses/odbl/1-0/
   cities/casablanca/layers/stops.json
   cities/casablanca/layers/buildings/
   cities/casablanca/layers/twin/
+
+Sources of the Orlando Metro data
+Urban Observatory, https://obs.autos
+
+Where the numbers and map layers in this folder come from, under which
+license, and which values the Urban Observatory computed. Licenses checked on
+the providers' pages on 2027-01-02. The site's MIT license does not cover this
+data. The same list, in Arabic and English:
+https://obs.autos/?lang=en#/sources
+
+------------------------------------------------------------------------------
+Inputs
+------------------------------------------------------------------------------
+
+ACS 2023 population by place within county and by county (table B01003), 2023
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2023.B01003
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2026-12-30
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the four counties' published totals in the same file exactly
+                (2,721,022 in 2023).
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Place-within-county figures are summary level 155 and county
+                figures are level 050. The Census API now requires a key, so
+                the figures are read from these official summary files
+                instead.
+
+ACS 2023 occupied housing units (table B25003), 2023
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2023.B25003
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25003.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Table B25003's universe is occupied housing units, split by
+                tenure; its total (E001) is the occupied-unit count and is the
+                household count here. The owner-occupied column alone (E002)
+                is not the household count.
+
+ACS 2021 population by place within county and by county (table B01003), 2021
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2021.B01003
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b01003.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          The 2017-2021 five-year window.
+
+ACS 2021 occupied housing units (table B25003), 2021
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2021.B25003
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25003.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          The 2017-2021 five-year window.
+
+Florida incorporated place boundaries, TIGER/Line 2024, 2024
+  Provider      US Census Bureau
+  Dataset       TIGER/Line 2024 shapefiles, places
+  Code          tl_2024_12_place
+  Address       https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_12_place.zip
+  Page          https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Place polygons are clipped to the four metro counties. Places
+                below the 2,500 threshold and the large census-designated
+                places sit inside their county remainders.
+
+United States county boundaries, TIGER/Line 2024, 2024
+  Provider      US Census Bureau
+  Dataset       TIGER/Line 2024 shapefiles, counties
+  Code          tl_2024_us_county
+  Address       https://www2.census.gov/geo/tiger/TIGER2024/COUNTY/tl_2024_us_county.zip
+  Page          https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+  Retrieved     2026-12-30
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Each county remainder district is the county polygon minus the
+                district places inside it.
+
+Public transport stops
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          poi: bus, railway, ferry_terminal
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          The network at download time, in the 32 covered districts and
+                up to 1.2 km around them, applied to every year: 2,221 stops
+                in total (2,186 bus stops, 29 rail stops, 5 ferry stops and 1
+                metro stop as mapped in OpenStreetMap).
+
+Building footprints with heights
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          building (render_height)
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          295,149 buildings in the 32 districts covered by the layers;
+                heights from the OpenStreetMap height tag or 6 m where absent,
+                as in Amsterdam's layer tool.
+
+Public green space polygons
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          landcover: park, recreation_ground, village_green, wood, large
+                grass
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          2,372 public-green polygons after merging and clipping to the
+                districts, at the same thresholds as Amsterdam's.
+
+Annual mean PM2.5 on a 0.01 degree grid, 2021-2023
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25 annual mean, 0.01 degree grid
+  Address       https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/NA/
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2027-01-01
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://creativecommons.org/licenses/by/4.0/
+  Note          A modelled estimate from satellite aerosol optical depth, a
+                chemical transport model and ground monitors; no published
+                national 1 km grid covers the United States as RIVM's covers
+                Amsterdam, so this is the peer-reviewed global product at the
+                same grain.
+
+Road traffic deaths by county, 2021-2023
+  Provider      National Highway Traffic Safety Administration (NHTSA), US
+                Department of Transportation
+  Dataset       Fatality Analysis Reporting System (FARS)
+  Code          accident file, FATALS summed over county codes
+  Address       https://static.nhtsa.gov/nhtsa/downloads/FARS/
+  Page          https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+  Retrieved     2027-01-01
+  License       Public Domain Mark 1.0,
+                https://creativecommons.org/publicdomain/mark/1.0/
+  Confirmed at  https://creativecommons.org/publicdomain/mark/1.0/
+  Note          Sum of the FATALS column of the accident file over the metro's
+                four counties; the tool asserts the 2023 final-file national
+                total (41,025) before writing.
+
+ACS 2021 households with complete plumbing by place within county and by county (table B25049), 2021
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2021.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the four counties' published complete-plumbing totals exactly,
+                and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
+ACS 2023 households with complete plumbing by place within county and by county (table B25049), 2023
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2023.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the four counties' published complete-plumbing totals exactly,
+                and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
+------------------------------------------------------------------------------
+Published or computed
+------------------------------------------------------------------------------
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Sum of the OpenStreetMap
+                public-green polygons inside the district, measured in a local
+                metric plane, for the 32 districts covered by the layers only;
+                the four county-remainder districts carry no value. Today's
+                network applied to every year.
+  Whole city    computed by the Urban Observatory. Sum of the districts
+                covered by the layers.
+  From          Public green space polygons
+
+Total households (VAR_HOUSEHOLDS_TOTAL)
+  Districts     computed by the Urban Observatory. Place districts: the Urban
+                Observatory's sums of the Census Bureau's published
+                place-within-county figures (occupied units, table B25003)
+                across the four metro counties. Remainder districts: the
+                published county total minus the parts of the places shown as
+                districts in that county.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                the districts partition the four counties completely.
+  From          ACS 2021 occupied housing units (table B25003); ACS 2023
+                occupied housing units (table B25003); Florida incorporated
+                place boundaries, TIGER/Line 2024; United States county
+                boundaries, TIGER/Line 2024
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Area-weighted mean of the
+                ACAG annual grid cells (0.01 degree) under the district.
+  Whole city    computed by the Urban Observatory. Population-weighted mean of
+                the districts, the SDG 11.6.2 convention.
+  From          Annual mean PM2.5 on a 0.01 degree grid
+
+Population with convenient public transport access (VAR_POP_PT_ACCESS)
+  Districts     computed by the Urban Observatory. District population
+                distributed over its buildings by volume; the share within 500
+                m of a bus stop or 1,000 m of a rail station, times the
+                district's published ACS population. Straight-line distance
+                and today's stop network, so an estimate, close to SDG 11.2.1
+                but not its method.
+  Whole city    computed by the Urban Observatory. Sum of the district
+                estimates.
+  From          Public transport stops; Building footprints with heights; ACS
+                2021 population by place within county and by county (table
+                B01003); ACS 2023 population by place within county and by
+                county (table B01003)
+
+Total urban population (VAR_POP_TOTAL)
+  Districts     computed by the Urban Observatory. Place districts: the Urban
+                Observatory's sums of the Census Bureau's published
+                place-within-county figures (table B01003) across the four
+                metro counties. Remainder districts: the published county
+                total minus the parts of the places shown as districts in that
+                county, so they hold the unincorporated land and the places
+                below the size threshold.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                the districts partition the four counties completely, so the
+                total equals the sum of the published county totals.
+  From          ACS 2021 population by place within county and by county
+                (table B01003); ACS 2023 population by place within county and
+                by county (table B01003); Florida incorporated place
+                boundaries, TIGER/Line 2024; United States county boundaries,
+                TIGER/Line 2024
+
+Road traffic fatalities (VAR_TRAFFIC_FATALITIES)
+  Districts     published by the provider. Not published per district; FARS is
+                summed for the metro's counties as a whole only.
+  Whole city    published by the provider. Sum of FATALS in the FARS accident
+                file over the metro's four counties (Lake, Orange, Osceola,
+                Seminole), the county frame the districts partition.
+  From          Road traffic deaths by county
+
+Urban area (VAR_URBAN_AREA_SQKM)
+  Districts     computed by the Urban Observatory. Geodesic area of the
+                district boundary as published by the Census Bureau in
+                TIGER/Line 2024, clipped to the five-county frame.
+  Whole city    computed by the Urban Observatory. Sum of the district areas.
+  From          Florida incorporated place boundaries, TIGER/Line 2024; United
+                States county boundaries, TIGER/Line 2024
+
+Households connected to safe water service (VAR_WATER_CONNECTED_HH)
+  Districts     computed by the Urban Observatory. Place districts: the Urban
+                Observatory's sums of the Census Bureau's published
+                place-within-county figures for occupied units with complete
+                plumbing facilities (table B25049, owner and renter occupied)
+                across the four counties. Remainder districts: the published
+                county total minus the parts of the places shown as districts
+                in that county.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                the districts partition the four counties completely.
+  From          ACS 2021 households with complete plumbing by place within
+                county and by county (table B25049); ACS 2023 households with
+                complete plumbing by place within county and by county (table
+                B25049); Florida incorporated place boundaries, TIGER/Line
+                2024; United States county boundaries, TIGER/Line 2024
+
+------------------------------------------------------------------------------
+Comparing years
+------------------------------------------------------------------------------
+
+The 2021 period is the ACS 2017-2021 five-year estimate and the 2023 period is
+the 2019-2023 estimate; the two windows share three years, so a change between
+the periods is not a clean two-year growth figure.
+
+The app totals the districts it shows. The districts partition the four
+counties completely, so the city total equals the sum of the published county
+totals (2,721,022 in 2023).
+
+------------------------------------------------------------------------------
+Files made from the Census Bureau's boundaries
+------------------------------------------------------------------------------
+
+The district boundaries in the file below come from the US Census Bureau's
+TIGER/Line files. Census Bureau data is public domain; the Bureau asks that it
+be cited as the source: https://www.census.gov/about/policies/open-data.html
+
+  cities/orlando/areas.geojson
+
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The data files below are extracts of
+that database and are available under the same license:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/orlando/layers/parks.geojson
+  cities/orlando/layers/transit.geojson
+  cities/orlando/layers/stations.geojson
+  cities/orlando/layers/stops.json
+  cities/orlando/layers/buildings/
+  cities/orlando/layers/twin/
+
+Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap
+  https://openfreemap.org  https://openmaptiles.org
+  https://www.openstreetmap.org/copyright
+

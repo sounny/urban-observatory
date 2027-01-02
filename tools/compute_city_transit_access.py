@@ -64,6 +64,7 @@ POP_SOURCE = {
     "gainesville": "US Census Bureau ACS 5-year population",
     "paris": "INSEE RP2021 population",
     "casablanca": "HCP RGPH population",
+    "orlando": "US Census Bureau ACS 5-year population",
 }
 METHOD_NOTE = ("Modelled by the Urban Observatory; close to SDG 11.2.1, not the official method: "
                "share of building volume within 500 m of a bus/tram stop or 1,000 m of a metro/rail/ferry "

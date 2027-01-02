@@ -64,6 +64,7 @@ CITIES = {
     "gainesville": {"boundaries": "districts.geojson", "scope": "places"},
     "paris": {"boundaries": "districts.geojson", "scope": "all"},
     "casablanca": {"boundaries": "districts.geojson", "scope": "all"},
+    "orlando": {"boundaries": "districts.geojson", "scope": "places"},
 }
 
 

@@ -1,0 +1,3 @@
+period,variable_id,value,quality_status,source
+2021,VAR_TRAFFIC_FATALITIES,373,validated,"NHTSA FARS 2021 — road traffic deaths in the metro's 4 counties (sum of FATALS, accident file)"
+2023,VAR_TRAFFIC_FATALITIES,385,validated,"NHTSA FARS 2023 — road traffic deaths in the metro's 4 counties (sum of FATALS, accident file)"

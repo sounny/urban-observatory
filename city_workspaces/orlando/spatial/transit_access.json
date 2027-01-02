@@ -1,0 +1,242 @@
+{
+  "indicator_variable": "VAR_POP_PT_ACCESS",
+  "method": {
+    "standard": "SDG 11.2.1 (UN-Habitat): population within 500 m of low-capacity (bus, tram) or 1,000 m of high-capacity (metro, rail, ferry) public transport",
+    "distance": "straight-line (Euclidean) from building centroid to stop \u2014 the official method uses the walking network",
+    "population_weighting": "district population distributed over its buildings by volume (footprint area \u00d7 height, OpenStreetMap); residential use is not distinguished",
+    "stops": "OpenStreetMap via OpenFreeMap vector tiles (z14), today's network applied to every year",
+    "quality": "estimated"
+  },
+  "stops": {
+    "bus": 2186,
+    "rail": 29,
+    "ferry": 5,
+    "metro": 1
+  },
+  "districts": {
+    "OR53000": {
+      "share": 0.6065,
+      "share_low_capacity": 0.5952,
+      "share_high_capacity": 0.2143,
+      "buildings": 69895,
+      "volume_m3": 180265890
+    },
+    "OR36950": {
+      "share": 0.3537,
+      "share_low_capacity": 0.3181,
+      "share_high_capacity": 0.0879,
+      "buildings": 19318,
+      "volume_m3": 30751485
+    },
+    "OR63650": {
+      "share": 0.1972,
+      "share_low_capacity": 0.1293,
+      "share_high_capacity": 0.0811,
+      "buildings": 18103,
+      "volume_m3": 30428663
+    },
+    "OR62625": {
+      "share": 0.0608,
+      "share_low_capacity": 0.0608,
+      "share_high_capacity": 0.0,
+      "buildings": 21993,
+      "volume_m3": 28000138
+    },
+    "OR01700": {
+      "share": 0.1661,
+      "share_low_capacity": 0.1661,
+      "share_high_capacity": 0.0,
+      "buildings": 18875,
+      "volume_m3": 32604374
+    },
+    "OR51075": {
+      "share": 0.2054,
+      "share_low_capacity": 0.2054,
+      "share_high_capacity": 0.0,
+      "buildings": 13960,
+      "volume_m3": 22108224
+    },
+    "OR78250": {
+      "share": 0.1308,
+      "share_low_capacity": 0.1308,
+      "share_high_capacity": 0.0,
+      "buildings": 13741,
+      "volume_m3": 22617173
+    },
+    "OR00950": {
+      "share": 0.2506,
+      "share_low_capacity": 0.2186,
+      "share_high_capacity": 0.0527,
+      "buildings": 8565,
+      "volume_m3": 19984576
+    },
+    "OR12925": {
+      "share": 0.0607,
+      "share_low_capacity": 0.0607,
+      "share_high_capacity": 0.0,
+      "buildings": 7013,
+      "volume_m3": 13361122
+    },
+    "OR53575": {
+      "share": 0.0258,
+      "share_low_capacity": 0.0258,
+      "share_high_capacity": 0.0,
+      "buildings": 12774,
+      "volume_m3": 21206873
+    },
+    "OR78325": {
+      "share": 0.0047,
+      "share_low_capacity": 0.0047,
+      "share_high_capacity": 0.0,
+      "buildings": 13059,
+      "volume_m3": 20395514
+    },
+    "OR78300": {
+      "share": 0.5104,
+      "share_low_capacity": 0.4991,
+      "share_high_capacity": 0.1368,
+      "buildings": 11283,
+      "volume_m3": 20149383
+    },
+    "OR11050": {
+      "share": 0.0188,
+      "share_low_capacity": 0.0188,
+      "share_high_capacity": 0.0,
+      "buildings": 7980,
+      "volume_m3": 13056453
+    },
+    "OR39875": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 3847,
+      "volume_m3": 9313486
+    },
+    "OR21350": {
+      "share": 0.0408,
+      "share_low_capacity": 0.0408,
+      "share_high_capacity": 0.0,
+      "buildings": 7962,
+      "volume_m3": 10704372
+    },
+    "OR27800": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 294,
+      "volume_m3": 2445416
+    },
+    "OR71225": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 6024,
+      "volume_m3": 9163523
+    },
+    "OR42575": {
+      "share": 0.518,
+      "share_low_capacity": 0.4729,
+      "share_high_capacity": 0.169,
+      "buildings": 4574,
+      "volume_m3": 11259735
+    },
+    "OR47050": {
+      "share": 0.075,
+      "share_low_capacity": 0.075,
+      "share_high_capacity": 0.0,
+      "buildings": 6542,
+      "volume_m3": 10097763
+    },
+    "OR38425": {
+      "share": 0.1219,
+      "share_low_capacity": 0.0402,
+      "share_high_capacity": 0.0816,
+      "buildings": 5553,
+      "volume_m3": 12944819
+    },
+    "OR37375": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 6132,
+      "volume_m3": 7975813
+    },
+    "OR41250": {
+      "share": 0.2693,
+      "share_low_capacity": 0.099,
+      "share_high_capacity": 0.2039,
+      "buildings": 6205,
+      "volume_m3": 11181223
+    },
+    "OR45900": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 1969,
+      "volume_m3": 2795493
+    },
+    "OR24975": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 3226,
+      "volume_m3": 5015481
+    },
+    "OR43425": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 146,
+      "volume_m3": 161941
+    },
+    "OR05300": {
+      "share": 0.2734,
+      "share_low_capacity": 0.2615,
+      "share_high_capacity": 0.0382,
+      "buildings": 2874,
+      "volume_m3": 5091341
+    },
+    "OR73025": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 297,
+      "volume_m3": 648743
+    },
+    "OR50525": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 497,
+      "volume_m3": 838158
+    },
+    "OR78050": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 465,
+      "volume_m3": 1046696
+    },
+    "OR19900": {
+      "share": 0.6225,
+      "share_low_capacity": 0.6225,
+      "share_high_capacity": 0.0,
+      "buildings": 1185,
+      "volume_m3": 2435887
+    },
+    "OR19650": {
+      "share": 0.7709,
+      "share_low_capacity": 0.7709,
+      "share_high_capacity": 0.0,
+      "buildings": 709,
+      "volume_m3": 1211298
+    },
+    "OR02250": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 89,
+      "volume_m3": 136897
+    }
+  }
+}

@@ -249,6 +249,33 @@ METROS = {
             "Williston": "ويليستون",
         },
     },
+    "orlando": {
+        "state": "12",
+        "counties": {  # the Orlando-Kissimmee-Sanford FL metropolitan statistical area (CBSA 36740)
+            "12069": ("Lake County", "مقاطعة ليك"),
+            "12095": ("Orange County", "مقاطعة أورانج"),
+            "12097": ("Osceola County", "مقاطعة أوسيولا"),
+            "12117": ("Seminole County", "مقاطعة سيمينول"),
+        },
+        "place_ar": {
+            "Orlando": "أورلاندو", "Kissimmee": "كيسيمي",
+            "Sanford": "سانفورد", "St. Cloud": "سانت كلاود",
+            "Apopka": "أبوبكا", "Ocoee": "أوكوي",
+            "Winter Garden": "وينتر غاردن", "Altamonte Springs": "ألتامونت سبرينغز",
+            "Clermont": "كليرمونت", "Oviedo": "أوفييدو",
+            "Winter Springs": "وينتر سبرينغز", "Winter Park": "وينتر بارك",
+            "Casselberry": "كاسلبيري", "Leesburg": "ليزبرغ",
+            "Eustis": "يوستيس", "Groveland": "غروفلاند",
+            "Tavares": "تافاريس", "Maitland": "مايتلاند",
+            "Mount Dora": "ماونت دورا", "Lake Mary": "ليك ماري",
+            "Lady Lake": "ليدي ليك", "Longwood": "لونغوود",
+            "Minneola": "مينيولا", "Fruitland Park": "فروتلاند بارك",
+            "Mascotte": "ماسكوت", "Belle Isle": "بيل آيل",
+            "Umatilla": "أوماتيلا", "Oakland": "أوكلاند",
+            "Windermere": "ويندرمير", "Edgewood": "إيدجوود",
+            "Eatonville": "إيتونفيل", "Astatula": "أستاتولا",
+        },
+    },
 }
 
 

@@ -966,6 +966,26 @@ EXTRA_CITY_CONFIGS = [
         "sources_tail": "osm",
         "sources_tail_note": "The district boundaries are the administrative limits of the 16 arrondissements of the commune of Casablanca as mapped in OpenStreetMap; Morocco publishes no open official boundary file for these units that this project could obtain.",
     },
+    {
+        "id": "orlando",
+        "name_ar": "منطقة أورلاندو الحضرية",
+        "name_en": "Orlando Metro",
+        "country_ar": "الولايات المتحدة",
+        "country_en": "United States",
+        "period": "2023",
+        "center": [-81.35, 28.65], "zoom": 8.6,
+        "boundaries": "districts.geojson",
+        "owner_map": {
+            "OWNER_NATIONAL_STATISTICS": "us_census_bureau",
+            "OWNER_MUNICIPAL_PLANNING": "metroplan_orlando",
+            "OWNER_TRANSPORT_AUTHORITY": "lynx_orlando",
+            "OWNER_ENVIRONMENT_AUTHORITY": "florida_dep",
+            "OWNER_WATER_UTILITY": "ouc",
+            "OWNER_WASTE_AUTHORITY": "city_of_orlando",
+            "OWNER_SERVICE_DELIVERY_UNIT": "city_of_orlando",
+        },
+        "sources_heading": "Sources of the Orlando Metro data",
+    },
 ]
 
 
