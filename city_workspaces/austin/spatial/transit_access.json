@@ -1,0 +1,205 @@
+{
+  "indicator_variable": "VAR_POP_PT_ACCESS",
+  "method": {
+    "standard": "SDG 11.2.1 (UN-Habitat): population within 500 m of low-capacity (bus, tram) or 1,000 m of high-capacity (metro, rail, ferry) public transport",
+    "distance": "straight-line (Euclidean) from building centroid to stop \u2014 the official method uses the walking network",
+    "population_weighting": "district population distributed over its buildings by volume (footprint area \u00d7 height, OpenStreetMap); residential use is not distinguished",
+    "stops": "OpenStreetMap via OpenFreeMap vector tiles (z14), today's network applied to every year",
+    "quality": "estimated"
+  },
+  "stops": {
+    "bus": 2415,
+    "rail": 16
+  },
+  "districts": {
+    "AU05000": {
+      "share": 0.5949,
+      "share_low_capacity": 0.5903,
+      "share_high_capacity": 0.0924,
+      "buildings": 282791,
+      "volume_m3": 740612535
+    },
+    "AU63500": {
+      "share": 0.1578,
+      "share_low_capacity": 0.1545,
+      "share_high_capacity": 0.0033,
+      "buildings": 39286,
+      "volume_m3": 82213849
+    },
+    "AU29336": {
+      "share": 0.0028,
+      "share_low_capacity": 0.0028,
+      "share_high_capacity": 0.0,
+      "buildings": 38943,
+      "volume_m3": 63714279
+    },
+    "AU13552": {
+      "share": 0.0587,
+      "share_low_capacity": 0.0125,
+      "share_high_capacity": 0.0462,
+      "buildings": 26407,
+      "volume_m3": 60901247
+    },
+    "AU65600": {
+      "share": 0.3595,
+      "share_low_capacity": 0.3331,
+      "share_high_capacity": 0.0802,
+      "buildings": 3004,
+      "volume_m3": 14044069
+    },
+    "AU42016": {
+      "share": 0.0354,
+      "share_low_capacity": 0.0057,
+      "share_high_capacity": 0.0354,
+      "buildings": 26940,
+      "volume_m3": 43300659
+    },
+    "AU57176": {
+      "share": 0.0017,
+      "share_low_capacity": 0.0017,
+      "share_high_capacity": 0.0,
+      "buildings": 24516,
+      "volume_m3": 50593439
+    },
+    "AU39952": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 15997,
+      "volume_m3": 20865077
+    },
+    "AU35624": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 13203,
+      "volume_m3": 17706572
+    },
+    "AU40984": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 8501,
+      "volume_m3": 26014647
+    },
+    "AU46440": {
+      "share": 0.0703,
+      "share_low_capacity": 0.0703,
+      "share_high_capacity": 0.0,
+      "buildings": 6533,
+      "volume_m3": 8699112
+    },
+    "AU71948": {
+      "share": 0.1526,
+      "share_low_capacity": 0.0481,
+      "share_high_capacity": 0.1106,
+      "buildings": 4738,
+      "volume_m3": 8094742
+    },
+    "AU11080": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 5434,
+      "volume_m3": 14271942
+    },
+    "AU43240": {
+      "share": 0.1956,
+      "share_low_capacity": 0.1956,
+      "share_high_capacity": 0.0,
+      "buildings": 2284,
+      "volume_m3": 3839719
+    },
+    "AU23044": {
+      "share": 0.1435,
+      "share_low_capacity": 0.1435,
+      "share_high_capacity": 0.0,
+      "buildings": 5796,
+      "volume_m3": 6469322
+    },
+    "AU05864": {
+      "share": 0.0704,
+      "share_low_capacity": 0.0704,
+      "share_high_capacity": 0.0,
+      "buildings": 5276,
+      "volume_m3": 7082882
+    },
+    "AU40264": {
+      "share": 0.1785,
+      "share_low_capacity": 0.1785,
+      "share_high_capacity": 0.0,
+      "buildings": 3477,
+      "volume_m3": 7668542
+    },
+    "AU07156": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 2943,
+      "volume_m3": 9701109
+    },
+    "AU42664": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 2410,
+      "volume_m3": 3312590
+    },
+    "AU21424": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 1754,
+      "volume_m3": 3337718
+    },
+    "AU45096": {
+      "share": 0.317,
+      "share_low_capacity": 0.317,
+      "share_high_capacity": 0.0,
+      "buildings": 2517,
+      "volume_m3": 2485626
+    },
+    "AU68456": {
+      "share": 0.198,
+      "share_low_capacity": 0.198,
+      "share_high_capacity": 0.0,
+      "buildings": 2478,
+      "volume_m3": 2591007
+    },
+    "AU77632": {
+      "share": 0.044,
+      "share_low_capacity": 0.044,
+      "share_high_capacity": 0.0,
+      "buildings": 1922,
+      "volume_m3": 6622160
+    },
+    "AU79624": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 326,
+      "volume_m3": 808830
+    },
+    "AU10197": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 890,
+      "volume_m3": 1792069
+    },
+    "AU37396": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 792,
+      "volume_m3": 1165333
+    },
+    "AU72578": {
+      "share": 0.0,
+      "share_low_capacity": 0.0,
+      "share_high_capacity": 0.0,
+      "buildings": 1076,
+      "volume_m3": 3620709
+    }
+  }
+}

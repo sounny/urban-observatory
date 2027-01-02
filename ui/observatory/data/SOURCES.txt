@@ -561,7 +561,7 @@ Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2026-12-30. The site's MIT license does not cover this
+the providers' pages on 2027-01-01. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -577,7 +577,7 @@ ACS 2023 population by place within county and by county (table B01003), 2023
   Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
   Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
   Retrieved     2026-12-30
-  Compared      with the provider on 2026-12-30: The app's district sums equal
+  Compared      with the provider on 2027-01-01: The app's district sums equal
                 the five counties' published totals in the same file exactly
                 (2,357,497 in 2023).
   License       US Census Bureau open data (public domain),
@@ -657,9 +657,92 @@ United States county boundaries, TIGER/Line 2024, 2024
   Note          Each county remainder district is the county polygon minus the
                 district places inside it.
 
+Public transport stops
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          poi: bus, railway, ferry_terminal
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          The network at download time, in the 27 covered districts and
+                up to 1.2 km around them, applied to every year: 2,415 bus
+                stops and 16 rail stops.
+
+Building footprints with heights
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          building (render_height)
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          530,234 buildings in the 27 districts covered by the layers;
+                heights from the OpenStreetMap height tag or 6 m where absent,
+                as in Amsterdam's layer tool.
+
+Public green space polygons
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          landcover: park, recreation_ground, village_green, wood, large
+                grass
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          3,082 public-green polygons after merging and clipping to the
+                districts, at the same thresholds as Amsterdam's.
+
+Annual mean PM2.5 on a 0.01 degree grid, 2021-2023
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25 annual mean, 0.01 degree grid
+  Address       https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/NA/
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2027-01-01
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://creativecommons.org/licenses/by/4.0/
+  Note          A modelled estimate from satellite aerosol optical depth, a
+                chemical transport model and ground monitors; no published
+                national 1 km grid covers the United States as RIVM's covers
+                Amsterdam, so this is the peer-reviewed global product at the
+                same grain.
+
+Road traffic deaths by county, 2021-2023
+  Provider      National Highway Traffic Safety Administration (NHTSA), US
+                Department of Transportation
+  Dataset       Fatality Analysis Reporting System (FARS)
+  Code          accident file, FATALS summed over county codes
+  Address       https://static.nhtsa.gov/nhtsa/downloads/FARS/
+  Page          https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+  Retrieved     2027-01-01
+  License       Public Domain Mark 1.0,
+                https://creativecommons.org/publicdomain/mark/1.0/
+  Confirmed at  https://creativecommons.org/publicdomain/mark/1.0/
+  Note          Sum of the FATALS column of the accident file over the metro's
+                five counties; the tool asserts the 2023 final-file national
+                total (41,025) before writing.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Sum of the OpenStreetMap
+                public-green polygons inside the district, measured in a local
+                metric plane, for the 27 districts covered by the layers only;
+                the five county-remainder districts carry no value. Today's
+                network applied to every year.
+  Whole city    computed by the Urban Observatory. Sum of the districts
+                covered by the layers.
+  From          Public green space polygons
 
 Total households (VAR_HOUSEHOLDS_TOTAL)
   Districts     computed by the Urban Observatory. Place districts: the Urban
@@ -674,6 +757,27 @@ Total households (VAR_HOUSEHOLDS_TOTAL)
                 occupied housing units (table B25003); Texas incorporated
                 place boundaries, TIGER/Line 2024; United States county
                 boundaries, TIGER/Line 2024
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Area-weighted mean of the
+                ACAG annual grid cells (0.01 degree) under the district.
+  Whole city    computed by the Urban Observatory. Population-weighted mean of
+                the districts, the SDG 11.6.2 convention.
+  From          Annual mean PM2.5 on a 0.01 degree grid
+
+Population with convenient public transport access (VAR_POP_PT_ACCESS)
+  Districts     computed by the Urban Observatory. District population
+                distributed over its buildings by volume; the share within 500
+                m of a bus stop or 1,000 m of a rail station, times the
+                district's published ACS population. Straight-line distance
+                and today's stop network, so an estimate, close to SDG 11.2.1
+                but not its method.
+  Whole city    computed by the Urban Observatory. Sum of the district
+                estimates.
+  From          Public transport stops; Building footprints with heights; ACS
+                2021 population by place within county and by county (table
+                B01003); ACS 2023 population by place within county and by
+                county (table B01003)
 
 Total urban population (VAR_POP_TOTAL)
   Districts     computed by the Urban Observatory. Place districts: the Urban
@@ -691,6 +795,14 @@ Total urban population (VAR_POP_TOTAL)
                 by county (table B01003); Texas incorporated place boundaries,
                 TIGER/Line 2024; United States county boundaries, TIGER/Line
                 2024
+
+Road traffic fatalities (VAR_TRAFFIC_FATALITIES)
+  Districts     published by the provider. Not published per district; FARS is
+                summed for the metro's counties as a whole only.
+  Whole city    published by the provider. Sum of FATALS in the FARS accident
+                file over the metro's five counties (Travis, Williamson, Hays,
+                Bastrop, Caldwell), the county frame the districts partition.
+  From          Road traffic deaths by county
 
 Urban area (VAR_URBAN_AREA_SQKM)
   Districts     computed by the Urban Observatory. Geodesic area of the
@@ -722,12 +834,34 @@ be cited as the source: https://www.census.gov/about/policies/open-data.html
 
   cities/austin/areas.geojson
 
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The data files below are extracts of
+that database and are available under the same license:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/austin/layers/parks.geojson
+  cities/austin/layers/transit.geojson
+  cities/austin/layers/stations.geojson
+  cities/austin/layers/stops.json
+  cities/austin/layers/buildings/
+  cities/austin/layers/twin/
+
+Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap
+  https://openfreemap.org  https://openmaptiles.org
+  https://www.openstreetmap.org/copyright
+
+
 Sources of the Houston-Galveston data
 Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2026-12-30. The site's MIT license does not cover this
+the providers' pages on 2027-01-01. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -743,7 +877,7 @@ ACS 2023 population by place within county and by county (table B01003), 2023
   Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
   Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
   Retrieved     2026-12-30
-  Compared      with the provider on 2026-12-30: The app's district sums equal
+  Compared      with the provider on 2027-01-01: The app's district sums equal
                 the thirteen counties' published totals in the same file
                 exactly (7,423,684 in 2023).
   License       US Census Bureau open data (public domain),
@@ -825,9 +959,92 @@ United States county boundaries, TIGER/Line 2024, 2024
                 district places inside it. The county geoids were read from
                 this file, not from memory.
 
+Public transport stops
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          poi: bus, railway, ferry_terminal
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          The network at download time, in the 80 place districts and up
+                to 1.2 km around them, applied to every year: 1,054 bus, 11
+                tram, 52 rail and 9 ferry stops.
+
+Building footprints with heights
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          building (render_height)
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          734,362 buildings in the 80 place districts; heights from the
+                OpenStreetMap height tag or 6 m where absent, as in
+                Amsterdam's layer tool.
+
+Public green space polygons
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          landcover: park, recreation_ground, village_green, wood, large
+                grass
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          5,743 public-green polygons after merging and clipping to the
+                80 place districts, at the same thresholds as Amsterdam's.
+
+Annual mean PM2.5 on a 0.01 degree grid, 2021, 2023
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25 annual mean, 0.01 degree grid
+  Address       https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/NA/
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2027-01-01
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://creativecommons.org/licenses/by/4.0/
+  Note          A modelled estimate from satellite aerosol optical depth, a
+                chemical transport model and ground monitors; no published
+                national 1 km grid covers the Houston-Galveston region, so
+                this is the peer-reviewed global product at the same grain.
+
+Fatal road crashes and their deaths, by county, 2021, 2023
+  Provider      National Highway Traffic Safety Administration (NHTSA), US
+                Department of Transportation
+  Dataset       Fatality Analysis Reporting System (FARS)
+  Code          accident file, FATALS summed by STATE + COUNTY
+  Address       https://static.nhtsa.gov/nhtsa/downloads/FARS/
+  Page          https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+  Retrieved     2027-01-01
+  License       Public Domain Mark 1.0,
+                https://creativecommons.org/publicdomain/mark/1.0/
+  Confirmed at  https://creativecommons.org/publicdomain/mark/1.0/
+  Note          Deaths are summed from the accident file (FATALS) over the
+                thirteen counties of the Houston-Galveston Area Council
+                region. The tool checks the 2023 national total against the
+                published 41,025 while the file is open.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Sum of the OpenStreetMap
+                public-green polygons (parks, recreation grounds, woods, large
+                lawns) inside the district, measured in a local metric plane;
+                today's network applied to every year. It covers the 80 place
+                districts only; the 13 county-remainder districts carry no
+                value.
+  Whole city    computed by the Urban Observatory. Sum of the place districts
+  From          Public green space polygons
 
 Total households (VAR_HOUSEHOLDS_TOTAL)
   Districts     computed by the Urban Observatory. Place districts: the Urban
@@ -842,6 +1059,27 @@ Total households (VAR_HOUSEHOLDS_TOTAL)
                 occupied housing units (table B25003); Texas incorporated
                 place boundaries, TIGER/Line 2024; United States county
                 boundaries, TIGER/Line 2024
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Area-weighted mean of the
+                ACAG annual grid cells (0.01 degree) under the district.
+  Whole city    computed by the Urban Observatory. Population-weighted mean of
+                the districts, the SDG 11.6.2 convention.
+  From          Annual mean PM2.5 on a 0.01 degree grid
+
+Population with convenient public transport access (VAR_POP_PT_ACCESS)
+  Districts     computed by the Urban Observatory. District population
+                distributed over its buildings by volume; the share within 500
+                m of a bus or tram stop or 1,000 m of a rail or ferry station,
+                times the district's published population. Straight-line
+                distance and today's stop network, so an estimate, close to
+                SDG 11.2.1 but not its method.
+  Whole city    computed by the Urban Observatory. Sum of the district
+                estimates.
+  From          Public transport stops; Building footprints with heights; ACS
+                2021 population by place within county and by county (table
+                B01003); ACS 2023 population by place within county and by
+                county (table B01003)
 
 Total urban population (VAR_POP_TOTAL)
   Districts     computed by the Urban Observatory. Place districts: the Urban
@@ -859,6 +1097,14 @@ Total urban population (VAR_POP_TOTAL)
                 by county (table B01003); Texas incorporated place boundaries,
                 TIGER/Line 2024; United States county boundaries, TIGER/Line
                 2024
+
+Road traffic fatalities (VAR_TRAFFIC_FATALITIES)
+  Districts     published by the provider. Not published per district; FARS is
+                summed for the region's counties as a whole only.
+  Whole city    published by the provider. Sum of FATALS in the FARS accident
+                file over the 13 counties of the Houston-Galveston Area
+                Council region, the county frame the districts partition.
+  From          Fatal road crashes and their deaths, by county
 
 Urban area (VAR_URBAN_AREA_SQKM)
   Districts     computed by the Urban Observatory. Geodesic area of the
@@ -893,12 +1139,34 @@ be cited as the source: https://www.census.gov/about/policies/open-data.html
 
   cities/houston/areas.geojson
 
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The data files below are extracts of
+that database and are available under the same license:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/houston/layers/parks.geojson
+  cities/houston/layers/transit.geojson
+  cities/houston/layers/stations.geojson
+  cities/houston/layers/stops.json
+  cities/houston/layers/buildings/
+  cities/houston/layers/twin/
+
+Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap
+  https://openfreemap.org  https://openmaptiles.org
+  https://www.openstreetmap.org/copyright
+
+
 Sources of the Dallas-Fort Worth data
 Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2026-12-30. The site's MIT license does not cover this
+the providers' pages on 2027-01-01. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -914,7 +1182,7 @@ ACS 2023 population by place within county and by county (table B01003), 2023
   Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
   Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
   Retrieved     2026-12-30
-  Compared      with the provider on 2026-12-30: The app's district sums equal
+  Compared      with the provider on 2027-01-01: The app's district sums equal
                 the sixteen counties' published totals in the same file
                 exactly (8,007,162 in 2023).
   License       US Census Bureau open data (public domain),
@@ -995,9 +1263,93 @@ United States county boundaries, TIGER/Line 2024, 2024
                 district places inside it. The county geoids were read from
                 this file, not from memory.
 
+Public transport stops
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          poi: bus, railway, ferry_terminal
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          The network at download time, in the 136 place districts and
+                up to 1.2 km around them, applied to every year: 4,945 bus, 52
+                tram and 119 rail stops.
+
+Building footprints with heights
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          building (render_height)
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          2,240,746 buildings in the 136 place districts; heights from
+                the OpenStreetMap height tag or 6 m where absent, as in
+                Amsterdam's layer tool.
+
+Public green space polygons
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          landcover: park, recreation_ground, village_green, wood, large
+                grass
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          9,999 public-green polygons after merging and clipping to the
+                districts, at the same thresholds as Amsterdam's.
+
+Annual mean PM2.5 on a 0.01 degree grid, 2021-2023
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25 annual mean, 0.01 degree grid
+  Address       https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/NA/
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2027-01-01
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://creativecommons.org/licenses/by/4.0/
+  Note          A modelled estimate from satellite aerosol optical depth, a
+                chemical transport model and ground monitors; no published
+                national 1 km grid covers Dallas-Fort Worth as RIVM's covers
+                Amsterdam, so this is the peer-reviewed global product at the
+                same grain.
+
+Road traffic deaths by county (FARS accident file), 2021-2023
+  Provider      National Highway Traffic Safety Administration (NHTSA), US
+                Department of Transportation
+  Dataset       Fatality Analysis Reporting System (FARS)
+  Code          accident file, FATALS by STATE + COUNTY
+  Address       https://static.nhtsa.gov/nhtsa/downloads/FARS/
+  Page          https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+  Retrieved     2027-01-01
+  License       Public Domain Mark 1.0,
+                https://creativecommons.org/publicdomain/mark/1.0/
+  Confirmed at  https://creativecommons.org/publicdomain/mark/1.0/
+  Note          Deaths are summed from the accident file (FATALS) over the
+                sixteen counties of the North Central Texas Council of
+                Governments region, Texas (48). The 2023 national file sums to
+                41,025 deaths, the tool's control total.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Sum of the OpenStreetMap
+                public-green polygons (parks, recreation grounds, woods, large
+                lawns) inside the district, measured in a local metric plane;
+                today's network applied to every year. Computed for the 136
+                place districts only; the 16 county-remainder districts carry
+                no value.
+  Whole city    computed by the Urban Observatory. Sum of the place districts.
+  From          Public green space polygons
 
 Total households (VAR_HOUSEHOLDS_TOTAL)
   Districts     computed by the Urban Observatory. Place districts: the Urban
@@ -1012,6 +1364,27 @@ Total households (VAR_HOUSEHOLDS_TOTAL)
                 occupied housing units (table B25003); Texas incorporated
                 place boundaries, TIGER/Line 2024; United States county
                 boundaries, TIGER/Line 2024
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Area-weighted mean of the
+                ACAG annual grid cells (0.01 degree) under the district.
+  Whole city    computed by the Urban Observatory. Population-weighted mean of
+                the districts, the SDG 11.6.2 convention.
+  From          Annual mean PM2.5 on a 0.01 degree grid
+
+Population with convenient public transport access (VAR_POP_PT_ACCESS)
+  Districts     computed by the Urban Observatory. District population
+                distributed over its buildings by volume; the share within 500
+                m of a bus or tram stop or 1,000 m of a rail station, times
+                the district's published population. Straight-line distance
+                and today's stop network, so an estimate, close to SDG 11.2.1
+                but not its method.
+  Whole city    computed by the Urban Observatory. Sum of the district
+                estimates.
+  From          Public transport stops; Building footprints with heights; ACS
+                2021 population by place within county and by county (table
+                B01003); ACS 2023 population by place within county and by
+                county (table B01003)
 
 Total urban population (VAR_POP_TOTAL)
   Districts     computed by the Urban Observatory. Place districts: the Urban
@@ -1029,6 +1402,15 @@ Total urban population (VAR_POP_TOTAL)
                 by county (table B01003); Texas incorporated place boundaries,
                 TIGER/Line 2024; United States county boundaries, TIGER/Line
                 2024
+
+Road traffic fatalities (VAR_TRAFFIC_FATALITIES)
+  Districts     published by the provider. Not published per district; FARS is
+                summed for the region's counties as a whole only.
+  Whole city    published by the provider. Sum of FATALS in the FARS accident
+                file over the 16 counties of the North Central Texas Council
+                of Governments region, the county frame the districts
+                partition.
+  From          Road traffic deaths by county (FARS accident file)
 
 Urban area (VAR_URBAN_AREA_SQKM)
   Districts     computed by the Urban Observatory. Geodesic area of the
@@ -1062,12 +1444,34 @@ be cited as the source: https://www.census.gov/about/policies/open-data.html
 
   cities/dfw/areas.geojson
 
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The data files below are extracts of
+that database and are available under the same license:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/dfw/layers/parks.geojson
+  cities/dfw/layers/transit.geojson
+  cities/dfw/layers/stations.geojson
+  cities/dfw/layers/stops.json
+  cities/dfw/layers/buildings/
+  cities/dfw/layers/twin/
+
+Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap
+  https://openfreemap.org  https://openmaptiles.org
+  https://www.openstreetmap.org/copyright
+
+
 Sources of the Marrakech data
 Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2026-12-30. The site's MIT license does not cover this
+the providers' pages on 2027-01-01. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -1083,7 +1487,7 @@ Legal population from the RGPH 2024 census results (Excel file), 2024
   Address       https://www.hcp.ma/file/242341/
   Page          https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral
   Retrieved     2026-12-30
-  Compared      with the provider on 2026-12-30: All ten district figures
+  Compared      with the provider on 2027-01-01: All ten district figures
                 match the printed table; the five arrondissements sum exactly
                 to the Commune de Marrakech row (1,002,697 people, 268,925
                 households), and Moroccans plus foreigners equal the
@@ -1103,7 +1507,7 @@ Legal population from the RGPH 2014 census results (PDF file), 2014
   Address       https://www.hcp.ma/file/230037/
   Page          https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral
   Retrieved     2026-12-30
-  Compared      with the provider on 2026-12-30: Every row used satisfies
+  Compared      with the provider on 2027-01-01: Every row used satisfies
                 Moroccans plus foreigners equals population; the five
                 arrondissements plus Mechouar-Kasba sum to 928,850, the figure
                 published for the Marrakech municipality in 2014.
@@ -1130,9 +1534,75 @@ Arrondissement and commune boundaries in OpenStreetMap, 2026
                 from OpenStreetMap and the district areas computed from them
                 are labelled estimated.
 
+Public transport stops
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          poi: bus, railway, ferry_terminal
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          The network at download time, in the 10 districts and up to
+                1.2 km around them, applied to every year: 894 bus stops and 2
+                rail stops. Marrakech has no tram or metro.
+
+Building footprints with heights
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          building (render_height)
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          113,942 buildings in the 10 districts; heights from the
+                OpenStreetMap height tag or 6 m where absent, as in
+                Amsterdam's layer tool.
+
+Public green space polygons
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          landcover: park, recreation_ground, village_green, wood, large
+                grass
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          237 public-green polygons after merging and clipping to the
+                districts, at the same thresholds as Amsterdam's.
+
+Annual mean PM2.5 on a 0.01 degree grid, 2014-2024
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25 annual mean, 0.01 degree grid
+  Address       https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/AF/
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2027-01-01
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://creativecommons.org/licenses/by/4.0/
+  Note          A modelled estimate from satellite aerosol optical depth, a
+                chemical transport model and ground monitors; no published
+                national 1 km grid covers Marrakech as RIVM's covers
+                Amsterdam, so this is the peer-reviewed global product at the
+                same grain.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Sum of the OpenStreetMap
+                public-green polygons (parks, recreation grounds, woods, large
+                lawns) inside the district, measured in a local metric plane;
+                today's network applied to every year.
+  Whole city    computed by the Urban Observatory. Sum of the districts.
+  From          Public green space polygons
 
 Total households (VAR_HOUSEHOLDS_TOTAL)
   Districts     published by the provider. The legal household count published
@@ -1142,6 +1612,27 @@ Total households (VAR_HOUSEHOLDS_TOTAL)
                 shown; the frame is the Marrakech urban area as this registry
                 defines it, not the whole prefecture.
   From          Legal population from the RGPH 2014 census results (PDF file);
+                Legal population from the RGPH 2024 census results (Excel
+                file)
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Area-weighted mean of the
+                ACAG annual grid cells (0.01 degree) under the district.
+  Whole city    computed by the Urban Observatory. Population-weighted mean of
+                the districts, the SDG 11.6.2 convention.
+  From          Annual mean PM2.5 on a 0.01 degree grid
+
+Population with convenient public transport access (VAR_POP_PT_ACCESS)
+  Districts     computed by the Urban Observatory. District population
+                distributed over its buildings by volume; the share within 500
+                m of a bus stop or 1,000 m of a rail station, times the
+                district's published census population. Straight-line distance
+                and today's stop network, so an estimate, close to SDG 11.2.1
+                but not its method.
+  Whole city    computed by the Urban Observatory. Sum of the district
+                estimates.
+  From          Public transport stops; Building footprints with heights;
+                Legal population from the RGPH 2014 census results (PDF file);
                 Legal population from the RGPH 2024 census results (Excel
                 file)
 
@@ -1192,13 +1683,19 @@ that database and are available under the same license:
 https://opendatacommons.org/licenses/odbl/1-0/
 
   cities/marrakech/areas.geojson
+  cities/marrakech/layers/parks.geojson
+  cities/marrakech/layers/transit.geojson
+  cities/marrakech/layers/stations.geojson
+  cities/marrakech/layers/stops.json
+  cities/marrakech/layers/buildings/
+  cities/marrakech/layers/twin/
 
 Sources of the Gainesville data
 Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2026-12-30. The site's MIT license does not cover this
+the providers' pages on 2027-01-01. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -1214,7 +1711,7 @@ ACS 2023 population by place within county and by county (table B01003), 2023
   Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
   Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
   Retrieved     2026-12-30
-  Compared      with the provider on 2026-12-30: The app's district sums equal
+  Compared      with the provider on 2027-01-01: The app's district sums equal
                 the two counties' published totals in the same file exactly
                 (326,027 in 2023).
   License       US Census Bureau open data (public domain),
@@ -1296,9 +1793,93 @@ United States county boundaries, TIGER/Line 2024, 2024
                 district places inside it. The county geoids were read from
                 this file, not from memory.
 
+Public transport stops
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          poi: bus, railway, ferry_terminal
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          The network at download time, in the 5 place districts and up
+                to 1.2 km around them, applied to every year: 872 bus stops.
+                No tram, metro, rail or ferry stops are mapped in the
+                districts.
+
+Building footprints with heights
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          building (render_height)
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          32,665 buildings in the 5 place districts; heights from the
+                OpenStreetMap height tag or 6 m where absent, as in
+                Amsterdam's layer tool.
+
+Public green space polygons
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          landcover: park, recreation_ground, village_green, wood, large
+                grass
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-01
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          985 public-green polygons after merging and clipping to the
+                districts, at the same thresholds as Amsterdam's.
+
+Annual mean PM2.5 on a 0.01 degree grid, 2021-2023
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25 annual mean, 0.01 degree grid
+  Address       https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/NA/
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2027-01-01
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://creativecommons.org/licenses/by/4.0/
+  Note          A modelled estimate from satellite aerosol optical depth, a
+                chemical transport model and ground monitors; no published
+                national 1 km grid covers Gainesville as RIVM's covers
+                Amsterdam, so this is the peer-reviewed global product at the
+                same grain.
+
+Road traffic deaths by county (FARS accident file), 2021-2023
+  Provider      National Highway Traffic Safety Administration (NHTSA), US
+                Department of Transportation
+  Dataset       Fatality Analysis Reporting System (FARS)
+  Code          accident file, FATALS by STATE + COUNTY
+  Address       https://static.nhtsa.gov/nhtsa/downloads/FARS/
+  Page          https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+  Retrieved     2027-01-01
+  License       Public Domain Mark 1.0,
+                https://creativecommons.org/publicdomain/mark/1.0/
+  Confirmed at  https://creativecommons.org/publicdomain/mark/1.0/
+  Note          Deaths are summed from the accident file (FATALS) over Alachua
+                County (1) and Levy County (75), Florida (12). The 2023
+                national file sums to 41,025 deaths, the tool's control total.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Sum of the OpenStreetMap
+                public-green polygons (parks, recreation grounds, woods, large
+                lawns) inside the district, measured in a local metric plane;
+                today's network applied to every year. Computed for the 5
+                place districts only; the two county-remainder districts carry
+                no value.
+  Whole city    computed by the Urban Observatory. Sum of the place districts.
+  From          Public green space polygons
 
 Total households (VAR_HOUSEHOLDS_TOTAL)
   Districts     computed by the Urban Observatory. Place districts: the Urban
@@ -1313,6 +1894,27 @@ Total households (VAR_HOUSEHOLDS_TOTAL)
                 occupied housing units (table B25003); Florida incorporated
                 place boundaries, TIGER/Line 2024; United States county
                 boundaries, TIGER/Line 2024
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Area-weighted mean of the
+                ACAG annual grid cells (0.01 degree) under the district.
+  Whole city    computed by the Urban Observatory. Population-weighted mean of
+                the districts, the SDG 11.6.2 convention.
+  From          Annual mean PM2.5 on a 0.01 degree grid
+
+Population with convenient public transport access (VAR_POP_PT_ACCESS)
+  Districts     computed by the Urban Observatory. District population
+                distributed over its buildings by volume; the share within 500
+                m of a bus or tram stop or 1,000 m of a rail station, times
+                the district's published population. Straight-line distance
+                and today's stop network, so an estimate, close to SDG 11.2.1
+                but not its method.
+  Whole city    computed by the Urban Observatory. Sum of the district
+                estimates.
+  From          Public transport stops; Building footprints with heights; ACS
+                2021 population by place within county and by county (table
+                B01003); ACS 2023 population by place within county and by
+                county (table B01003)
 
 Total urban population (VAR_POP_TOTAL)
   Districts     computed by the Urban Observatory. Place districts: the Urban
@@ -1330,6 +1932,14 @@ Total urban population (VAR_POP_TOTAL)
                 by county (table B01003); Florida incorporated place
                 boundaries, TIGER/Line 2024; United States county boundaries,
                 TIGER/Line 2024
+
+Road traffic fatalities (VAR_TRAFFIC_FATALITIES)
+  Districts     published by the provider. Not published per district; FARS is
+                summed for the metro's counties as a whole only.
+  Whole city    published by the provider. Sum of FATALS in the FARS accident
+                file over Alachua and Levy counties, the county frame the
+                districts partition.
+  From          Road traffic deaths by county (FARS accident file)
 
 Urban area (VAR_URBAN_AREA_SQKM)
   Districts     computed by the Urban Observatory. Geodesic area of the
@@ -1360,3 +1970,25 @@ TIGER/Line files. Census Bureau data is public domain; the Bureau asks that it
 be cited as the source: https://www.census.gov/about/policies/open-data.html
 
   cities/gainesville/areas.geojson
+
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The data files below are extracts of
+that database and are available under the same license:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/gainesville/layers/parks.geojson
+  cities/gainesville/layers/transit.geojson
+  cities/gainesville/layers/stations.geojson
+  cities/gainesville/layers/stops.json
+  cities/gainesville/layers/buildings/
+  cities/gainesville/layers/twin/
+
+Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap
+  https://openfreemap.org  https://openmaptiles.org
+  https://www.openstreetmap.org/copyright
+
