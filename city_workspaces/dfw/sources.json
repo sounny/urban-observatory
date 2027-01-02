@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "city": "dfw",
  "comparisons": [
   {
@@ -220,6 +220,44 @@
    "provider_en": "National Highway Traffic Safety Administration (NHTSA), US Department of Transportation",
    "retrieved": "2027-01-01",
    "years": "2021-2023"
+  },
+  {
+   "address": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25049.dat",
+   "code": "ACSDT5Y2021.B25049",
+   "compared_ar": "مجاميع الأحياء في التطبيق تساوي بالضبط مجاميع المقاطعات الست عشرة المنشورة للوحدات ذات السباكة الكاملة، ومجموع الجدول نفسه (E001) يساوي عدد الوحدات المشغولة في الجدول B25003 مقاطعة بمقاطعة.",
+   "compared_en": "The app's district sums equal the sixteen counties' published complete-plumbing totals exactly, and the table's own total (E001) equals the B25003 occupied-unit count county by county.",
+   "dataset": "American Community Survey 5-year estimates, table-based summary file",
+   "id": "census-acs-2021-water",
+   "license": "us-census-open",
+   "license_page": "https://www.census.gov/about/policies/open-data.html",
+   "name_ar": "أسر ACS 2021 ذات السباكة الكاملة حسب المكان داخل المقاطعة وحسب المقاطعة (الجدول B25049)",
+   "name_en": "ACS 2021 households with complete plumbing by place within county and by county (table B25049)",
+   "note_ar": "السباكة الكاملة في تعريف مكتب التعداد تعني ماء ساخنًا وباردًا بالأنابيب ومرحاضًا بدفق وحمامًا أو دشًا، فالوحدة ذات السباكة الكاملة موصولة بالماء بالأنابيب بالضرورة. الجدول B25047 الأبسط لا يصلح هنا لأن عالمه كل الوحدات السكنية بما فيها الشاغرة.",
+   "note_en": "Complete plumbing in the Census Bureau's definition means hot and cold piped water, a flush toilet, and a bathtub or shower, so a unit with complete plumbing is piped-water connected by definition. The plainer plumbing table B25047 cannot be used here: its universe is all housing units including vacant ones.",
+   "page": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+   "provider_ar": "مكتب تعداد الولايات المتحدة",
+   "provider_en": "US Census Bureau",
+   "retrieved": "2027-01-02",
+   "years": "2021"
+  },
+  {
+   "address": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25049.dat",
+   "code": "ACSDT5Y2023.B25049",
+   "compared_ar": "مجاميع الأحياء في التطبيق تساوي بالضبط مجاميع المقاطعات الست عشرة المنشورة للوحدات ذات السباكة الكاملة، ومجموع الجدول نفسه (E001) يساوي عدد الوحدات المشغولة في الجدول B25003 مقاطعة بمقاطعة.",
+   "compared_en": "The app's district sums equal the sixteen counties' published complete-plumbing totals exactly, and the table's own total (E001) equals the B25003 occupied-unit count county by county.",
+   "dataset": "American Community Survey 5-year estimates, table-based summary file",
+   "id": "census-acs-2023-water",
+   "license": "us-census-open",
+   "license_page": "https://www.census.gov/about/policies/open-data.html",
+   "name_ar": "أسر ACS 2023 ذات السباكة الكاملة حسب المكان داخل المقاطعة وحسب المقاطعة (الجدول B25049)",
+   "name_en": "ACS 2023 households with complete plumbing by place within county and by county (table B25049)",
+   "note_ar": "السباكة الكاملة في تعريف مكتب التعداد تعني ماء ساخنًا وباردًا بالأنابيب ومرحاضًا بدفق وحمامًا أو دشًا، فالوحدة ذات السباكة الكاملة موصولة بالماء بالأنابيب بالضرورة. الجدول B25047 الأبسط لا يصلح هنا لأن عالمه كل الوحدات السكنية بما فيها الشاغرة.",
+   "note_en": "Complete plumbing in the Census Bureau's definition means hot and cold piped water, a flush toilet, and a bathtub or shower, so a unit with complete plumbing is piped-water connected by definition. The plainer plumbing table B25047 cannot be used here: its universe is all housing units including vacant ones.",
+   "page": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+   "provider_ar": "مكتب تعداد الولايات المتحدة",
+   "provider_en": "US Census Bureau",
+   "retrieved": "2027-01-02",
+   "years": "2023"
   }
  ],
  "licenses": {
@@ -352,6 +390,24 @@
     "origin": "computed"
    },
    "inputs": [
+    "census-tiger-places",
+    "census-tiger-counties"
+   ]
+  },
+  "VAR_WATER_CONNECTED_HH": {
+   "area": {
+    "how_ar": "أحياء الأماكن: مجاميع المرصد لأرقام المكان داخل المقاطعة المنشورة من مكتب التعداد للوحدات المشغولة ذات السباكة الكاملة (الجدول B25049، المالكون والمستأجرون) عبر المقاطعات الست عشرة. أحياء البقية: مجموع المقاطعة المنشور مطروحًا منه أجزاء الأماكن المعروضة فيها.",
+    "how_en": "Place districts: the Urban Observatory's sums of the Census Bureau's published place-within-county figures for occupied units with complete plumbing facilities (table B25049, owner and renter occupied) across the sixteen counties. Remainder districts: the published county total minus the parts of the places shown as districts in that county.",
+    "origin": "computed"
+   },
+   "city": {
+    "how_ar": "مجموع الأحياء المعروضة؛ الأحياء تقسم المقاطعات الست عشرة بالكامل.",
+    "how_en": "Sum of the districts shown; the districts partition the sixteen counties completely.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "census-acs-2021-water",
+    "census-acs-2023-water",
     "census-tiger-places",
     "census-tiger-counties"
    ]

@@ -561,7 +561,7 @@ Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2027-01-01. The site's MIT license does not cover this
+the providers' pages on 2027-01-02. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -577,7 +577,7 @@ ACS 2023 population by place within county and by county (table B01003), 2023
   Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
   Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
   Retrieved     2026-12-30
-  Compared      with the provider on 2027-01-01: The app's district sums equal
+  Compared      with the provider on 2027-01-02: The app's district sums equal
                 the five counties' published totals in the same file exactly
                 (2,357,497 in 2023).
   License       US Census Bureau open data (public domain),
@@ -730,6 +730,48 @@ Road traffic deaths by county, 2021-2023
                 five counties; the tool asserts the 2023 final-file national
                 total (41,025) before writing.
 
+ACS 2021 households with complete plumbing by place within county and by county (table B25049), 2021
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2021.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the five counties' published complete-plumbing totals exactly,
+                and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
+ACS 2023 households with complete plumbing by place within county and by county (table B25049), 2023
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2023.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the five counties' published complete-plumbing totals exactly,
+                and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
@@ -812,6 +854,22 @@ Urban area (VAR_URBAN_AREA_SQKM)
   From          Texas incorporated place boundaries, TIGER/Line 2024; United
                 States county boundaries, TIGER/Line 2024
 
+Households connected to safe water service (VAR_WATER_CONNECTED_HH)
+  Districts     computed by the Urban Observatory. Place districts: the Urban
+                Observatory's sums of the Census Bureau's published
+                place-within-county figures for occupied units with complete
+                plumbing facilities (table B25049, owner and renter occupied)
+                across the five counties. Remainder districts: the published
+                county total minus the parts of the places shown as districts
+                in that county.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                the districts partition the five counties completely.
+  From          ACS 2021 households with complete plumbing by place within
+                county and by county (table B25049); ACS 2023 households with
+                complete plumbing by place within county and by county (table
+                B25049); Texas incorporated place boundaries, TIGER/Line 2024;
+                United States county boundaries, TIGER/Line 2024
+
 ------------------------------------------------------------------------------
 Comparing years
 ------------------------------------------------------------------------------
@@ -861,7 +919,7 @@ Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2027-01-01. The site's MIT license does not cover this
+the providers' pages on 2027-01-02. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -877,7 +935,7 @@ ACS 2023 population by place within county and by county (table B01003), 2023
   Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
   Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
   Retrieved     2026-12-30
-  Compared      with the provider on 2027-01-01: The app's district sums equal
+  Compared      with the provider on 2027-01-02: The app's district sums equal
                 the thirteen counties' published totals in the same file
                 exactly (7,423,684 in 2023).
   License       US Census Bureau open data (public domain),
@@ -1032,6 +1090,48 @@ Fatal road crashes and their deaths, by county, 2021, 2023
                 region. The tool checks the 2023 national total against the
                 published 41,025 while the file is open.
 
+ACS 2021 households with complete plumbing by place within county and by county (table B25049), 2021
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2021.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the thirteen counties' published complete-plumbing totals
+                exactly, and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
+ACS 2023 households with complete plumbing by place within county and by county (table B25049), 2023
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2023.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the thirteen counties' published complete-plumbing totals
+                exactly, and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
@@ -1114,6 +1214,22 @@ Urban area (VAR_URBAN_AREA_SQKM)
   From          Texas incorporated place boundaries, TIGER/Line 2024; United
                 States county boundaries, TIGER/Line 2024
 
+Households connected to safe water service (VAR_WATER_CONNECTED_HH)
+  Districts     computed by the Urban Observatory. Place districts: the Urban
+                Observatory's sums of the Census Bureau's published
+                place-within-county figures for occupied units with complete
+                plumbing facilities (table B25049, owner and renter occupied)
+                across the thirteen counties. Remainder districts: the
+                published county total minus the parts of the places shown as
+                districts in that county.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                the districts partition the thirteen counties completely.
+  From          ACS 2021 households with complete plumbing by place within
+                county and by county (table B25049); ACS 2023 households with
+                complete plumbing by place within county and by county (table
+                B25049); Texas incorporated place boundaries, TIGER/Line 2024;
+                United States county boundaries, TIGER/Line 2024
+
 ------------------------------------------------------------------------------
 Comparing years
 ------------------------------------------------------------------------------
@@ -1166,7 +1282,7 @@ Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2027-01-01. The site's MIT license does not cover this
+the providers' pages on 2027-01-02. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -1182,7 +1298,7 @@ ACS 2023 population by place within county and by county (table B01003), 2023
   Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
   Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
   Retrieved     2026-12-30
-  Compared      with the provider on 2027-01-01: The app's district sums equal
+  Compared      with the provider on 2027-01-02: The app's district sums equal
                 the sixteen counties' published totals in the same file
                 exactly (8,007,162 in 2023).
   License       US Census Bureau open data (public domain),
@@ -1337,6 +1453,48 @@ Road traffic deaths by county (FARS accident file), 2021-2023
                 Governments region, Texas (48). The 2023 national file sums to
                 41,025 deaths, the tool's control total.
 
+ACS 2021 households with complete plumbing by place within county and by county (table B25049), 2021
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2021.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the sixteen counties' published complete-plumbing totals
+                exactly, and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
+ACS 2023 households with complete plumbing by place within county and by county (table B25049), 2023
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2023.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the sixteen counties' published complete-plumbing totals
+                exactly, and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
@@ -1419,6 +1577,22 @@ Urban area (VAR_URBAN_AREA_SQKM)
   Whole city    computed by the Urban Observatory. Sum of the district areas.
   From          Texas incorporated place boundaries, TIGER/Line 2024; United
                 States county boundaries, TIGER/Line 2024
+
+Households connected to safe water service (VAR_WATER_CONNECTED_HH)
+  Districts     computed by the Urban Observatory. Place districts: the Urban
+                Observatory's sums of the Census Bureau's published
+                place-within-county figures for occupied units with complete
+                plumbing facilities (table B25049, owner and renter occupied)
+                across the sixteen counties. Remainder districts: the
+                published county total minus the parts of the places shown as
+                districts in that county.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                the districts partition the sixteen counties completely.
+  From          ACS 2021 households with complete plumbing by place within
+                county and by county (table B25049); ACS 2023 households with
+                complete plumbing by place within county and by county (table
+                B25049); Texas incorporated place boundaries, TIGER/Line 2024;
+                United States county boundaries, TIGER/Line 2024
 
 ------------------------------------------------------------------------------
 Comparing years
