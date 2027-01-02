@@ -1,0 +1,288 @@
+{
+ "checked": "2027-01-02",
+ "city": "paris",
+ "comparisons": [
+  {
+   "any_two_years": false,
+   "areas": [
+    "city"
+   ],
+   "id": "single-vintage",
+   "note_ar": "تُعرض باريس بفترة واحدة، تعداد 2021؛ وبفترة واحدة لا يوجد رقم تغير يُقرأ، ولا يُعرض أي رقم.",
+   "note_en": "Paris ships one period, the 2021 census (RP2021); with a single vintage there is no change figure to read, and none is shown.",
+   "page": null,
+   "short_ar": "تعداد واحد",
+   "short_en": "One census vintage",
+   "values": "*"
+  }
+ ],
+ "inputs": [
+  {
+   "address": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/arrondissements/exports/geojson",
+   "code": "arrondissements",
+   "compared_ar": "20 عنصرًا تم تنزيلها وتحليلها، رموز INSEE من 75101 إلى 75120، مضلع واحد لكل منها.",
+   "compared_en": "20 features downloaded and parsed, INSEE codes 75101 to 75120, one Polygon each.",
+   "dataset": "Arrondissements, Paris Open Data",
+   "id": "paris-arrondissements",
+   "license": "licence-ouverte-2.0",
+   "license_page": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+   "name_ar": "حدود دوائر باريس",
+   "name_en": "Arrondissement boundaries of Paris",
+   "note_ar": "مضلعات الدوائر العشرين كما تنشرها المدينة؛ غابة بولوني في الدائرة 16 وغابة فانسين في الدائرة 12 كما هي منشورة.",
+   "note_en": "The 20 arrondissement polygons as the city publishes them; the Bois de Boulogne sits in the 16th and the Bois de Vincennes in the 12th, as published.",
+   "page": "https://opendata.paris.fr/explore/dataset/arrondissements/",
+   "provider_ar": "مدينة باريس",
+   "provider_en": "Ville de Paris",
+   "retrieved": "2027-01-02",
+   "years": "2026"
+  },
+  {
+   "address": "https://www.insee.fr/fr/statistiques/fichier/8268806/base-ic-evol-struct-pop-2021_csv.zip",
+   "code": "base-ic-evol-struct-pop-2021, P21_POP",
+   "compared_ar": "مجموع الدوائر العشرين يساوي 2,133,111، وهو بالضبط سكان باريس البلدي المنشور في تعداد INSEE 2021؛ تتحقق أداة الجلب من ذلك قبل الكتابة.",
+   "compared_en": "The 20 arrondissement sums total 2,133,111, exactly the published INSEE RP2021 municipal population of Paris; the fetch tool asserts this before writing.",
+   "dataset": "Recensement de la population 2021, base infracommunale (IRIS), Evolution et structure de la population",
+   "id": "insee-rp2021-pop",
+   "license": "licence-ouverte-2.0",
+   "license_page": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+   "name_ar": "سكان تعداد 2021 حسب IRIS",
+   "name_en": "Census population 2021 by IRIS",
+   "note_ar": "أعداد التعداد على مستوى IRIS؛ كل وحدة من وحدات IRIS الباريسية الـ992 تنتمي إلى دائرة واحدة عبر رمز COM، ورقم الدائرة هو مجموع وحداتها.",
+   "note_en": "IRIS-level census counts; each of Paris's 992 IRIS nests in exactly one arrondissement via its COM code, and the district figure is the sum of its IRIS.",
+   "page": "https://www.insee.fr/fr/statistiques/8268806",
+   "provider_ar": "المعهد الوطني للإحصاء والدراسات الاقتصادية (INSEE)",
+   "provider_en": "Institut national de la statistique et des etudes economiques (INSEE)",
+   "retrieved": "2027-01-02",
+   "years": "2021"
+  },
+  {
+   "address": "https://www.insee.fr/fr/statistiques/fichier/8268828/base-ic-couples-familles-menages-2021_csv.zip",
+   "code": "base-ic-couples-familles-menages-2021, C21_MEN",
+   "compared_ar": "جُمعت على وحدات IRIS الباريسية الـ992 نفسها كقاعدة السكان؛ مجموع المدينة 1,129,616.9 أسرة.",
+   "compared_en": "Summed over the same 992 Paris IRIS as the population base; city total 1,129,616.9 households.",
+   "dataset": "Recensement de la population 2021, base infracommunale (IRIS), Couples - Familles - Menages",
+   "id": "insee-rp2021-menages",
+   "license": "licence-ouverte-2.0",
+   "license_page": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+   "name_ar": "أسر تعداد 2021 حسب IRIS",
+   "name_en": "Census households 2021 by IRIS",
+   "note_ar": "أعداد الأسر على جغرافية IRIS نفسها كقاعدة السكان؛ أعداد التعداد على هذا المستوى تقديرات موزونة، ولهذا تحتفظ أرقام الدوائر بمنزلة عشرية واحدة.",
+   "note_en": "Household counts on the same IRIS geography as the population base; census counts at this level are weighted estimates, which is why the district figures keep one decimal.",
+   "page": "https://www.insee.fr/fr/statistiques/8268828",
+   "provider_ar": "المعهد الوطني للإحصاء والدراسات الاقتصادية (INSEE)",
+   "provider_en": "Institut national de la statistique et des etudes economiques (INSEE)",
+   "retrieved": "2027-01-02",
+   "years": "2021"
+  },
+  {
+   "address": "https://tiles.openfreemap.org/planet",
+   "code": "poi: bus, railway, ferry_terminal",
+   "dataset": "OpenStreetMap",
+   "id": "osm-stops",
+   "license": "odbl-1.0",
+   "license_page": "https://www.openstreetmap.org/copyright",
+   "name_ar": "محطات ومواقف النقل العام",
+   "name_en": "Public transport stops",
+   "note_ar": "الشبكة وقت التنزيل، في الدوائر الـ20 وحتى 1.2 كم حولها، مطبقة على كل السنوات: 4,605 مواقف (4,093 حافلات، 286 مترو، 145 ترام، 60 قطار، 21 عبّارة).",
+   "note_en": "The network at download time, in the 20 districts and up to 1.2 km around them, applied to every year: 4,605 stops (4,093 bus, 286 metro, 145 tram, 60 rail, 21 ferry).",
+   "page": "https://openfreemap.org/",
+   "provider_ar": "مساهمو OpenStreetMap، عبر OpenFreeMap وOpenMapTiles",
+   "provider_en": "OpenStreetMap contributors, through OpenFreeMap and OpenMapTiles",
+   "retrieved": "2027-01-02",
+   "years": null
+  },
+  {
+   "address": "https://tiles.openfreemap.org/planet",
+   "code": "building (render_height)",
+   "dataset": "OpenStreetMap",
+   "id": "osm-buildings",
+   "license": "odbl-1.0",
+   "license_page": "https://www.openstreetmap.org/copyright",
+   "name_ar": "بصمات المباني وارتفاعاتها",
+   "name_en": "Building footprints with heights",
+   "note_ar": "99,268 مبنى في الدوائر الـ20؛ الارتفاع من وسم الارتفاع في OpenStreetMap أو 6 أمتار عند غيابه، كما في أداة طبقات أمستردام.",
+   "note_en": "99,268 buildings in the 20 districts; heights from the OpenStreetMap height tag or 6 m where absent, as in Amsterdam's layer tool.",
+   "page": "https://openfreemap.org/",
+   "provider_ar": "مساهمو OpenStreetMap، عبر OpenFreeMap وOpenMapTiles",
+   "provider_en": "OpenStreetMap contributors, through OpenFreeMap and OpenMapTiles",
+   "retrieved": "2027-01-02",
+   "years": null
+  },
+  {
+   "address": "https://tiles.openfreemap.org/planet",
+   "code": "landcover: park, recreation_ground, village_green, wood, large grass",
+   "dataset": "OpenStreetMap",
+   "id": "osm-green",
+   "license": "odbl-1.0",
+   "license_page": "https://www.openstreetmap.org/copyright",
+   "name_ar": "المساحات الخضراء العامة",
+   "name_en": "Public green space polygons",
+   "note_ar": "516 مضلعًا أخضر عامًا بعد الدمج والقص عند حدود الدوائر، بالعتبات نفسها المستخدمة في أمستردام.",
+   "note_en": "516 public-green polygons after merging and clipping to the districts, at the same thresholds as Amsterdam's.",
+   "page": "https://openfreemap.org/",
+   "provider_ar": "مساهمو OpenStreetMap، عبر OpenFreeMap وOpenMapTiles",
+   "provider_en": "OpenStreetMap contributors, through OpenFreeMap and OpenMapTiles",
+   "retrieved": "2027-01-02",
+   "years": null
+  },
+  {
+   "address": "https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/EU/",
+   "code": "CNNPM25 annual mean, 0.01 degree grid",
+   "dataset": "SatPM2.5 V6.GL.03",
+   "id": "acag-pm25",
+   "license": "cc-by-4.0",
+   "license_page": "https://creativecommons.org/licenses/by/4.0/",
+   "name_ar": "المتوسط السنوي للجسيمات PM2.5 على شبكة 0.01 درجة",
+   "name_en": "Annual mean PM2.5 on a 0.01 degree grid",
+   "note_ar": "تقدير نموذجي من عمق aerosol الأقمار الصناعية ونموذج نقل كيميائي وأجهزة رصد أرضية؛ المنتج العالمي المحكّم بدقة تقارب 1 كم، كما استُخدم للمدن الأخرى غير أمستردام.",
+   "note_en": "A modelled estimate from satellite aerosol optical depth, a chemical transport model and ground monitors; the peer-reviewed global product at about 1 km grain, as used for the other non-Amsterdam cities.",
+   "page": "https://www.satpm.org/v6-gl-03",
+   "provider_ar": "مجموعة تحليل تكوين الغلاف الجوي (ACAG)، جامعة واشنطن في سانت لويس",
+   "provider_en": "Atmospheric Composition Analysis Group (ACAG), Washington University in St. Louis",
+   "retrieved": "2027-01-02",
+   "years": "2021"
+  },
+  {
+   "address": "https://www.data.gouv.fr/api/1/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2024/",
+   "code": "carcteristiques + usagers, commune codes 75101-75120, grav 2",
+   "compared_ar": "عُدّت من الملفات نفسها مرة ثانية بشكل مستقل وبالنتيجة نفسها، 45.",
+   "compared_en": "Counted independently from the same files a second time with the same result, 45.",
+   "dataset": "Bases de donnees annuelles des accidents corporels de la circulation routiere (BAAC)",
+   "id": "onisr-baac",
+   "license": "licence-ouverte-2.0",
+   "license_page": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+   "name_ar": "وفيات حوادث الطرق في باريس",
+   "name_en": "Road accident deaths in Paris",
+   "note_ar": "تسجل ملفات BAAC حوادث باريس تحت رموز الدوائر العشرين من 75101 إلى 75120 لا تحت 75056؛ العدد يجمع المستخدمين القتلى (grav 2) عبر الرموز العشرين كلها: 45 شخصًا في 2021.",
+   "note_en": "The BAAC files record Paris accidents under the twenty arrondissement codes 75101 to 75120, not under 75056; the count sums killed usagers (grav 2) across all twenty codes: 45 people in 2021.",
+   "page": "https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2024/",
+   "provider_ar": "المرصد الوطني المشترك بين الوزارات للسلامة المرورية (ONISR)",
+   "provider_en": "Observatoire national interministeriel de la securite routiere (ONISR)",
+   "retrieved": "2027-01-02",
+   "years": "2021"
+  }
+ ],
+ "licenses": {
+  "cc-by-4.0": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "licence-ouverte-2.0": {
+   "name": "Licence Ouverte 2.0",
+   "url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf"
+  },
+  "odbl-1.0": {
+   "name": "ODbL 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+  }
+ },
+ "values": {
+  "VAR_GREEN_SPACE_SQM": {
+   "area": {
+    "how_ar": "مجموع مضلعات الخضرة العامة في OpenStreetMap (حدائق وأراضي ترفيه وغابات ومروج كبيرة) داخل الدائرة، مقاسة في مستوى متري محلي؛ شبكة اليوم مطبقة على كل السنوات.",
+    "how_en": "Sum of the OpenStreetMap public-green polygons (parks, recreation grounds, woods, large lawns) inside the district, measured in a local metric plane; today's network applied to every year.",
+    "origin": "computed"
+   },
+   "city": {
+    "how_ar": "مجموع الدوائر.",
+    "how_en": "Sum of the districts.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "osm-green"
+   ]
+  },
+  "VAR_HOUSEHOLDS_TOTAL": {
+   "area": {
+    "how_ar": "عدد أسر INSEE لتعداد 2021 على مستوى IRIS (C21_MEN) مجموعًا على وحدات IRIS التابعة للدائرة.",
+    "how_en": "The INSEE RP2021 IRIS household count (C21_MEN) summed over the IRIS nesting in the arrondissement.",
+    "origin": "published"
+   },
+   "city": {
+    "how_ar": "مجموع الدوائر العشرين.",
+    "how_en": "Sum of the 20 districts.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "insee-rp2021-menages"
+   ]
+  },
+  "VAR_PM25_ANNUAL": {
+   "area": {
+    "how_ar": "متوسط مرجح بالمساحة لخلايا شبكة ACAG السنوية (0.01 درجة) الواقعة تحت الدائرة.",
+    "how_en": "Area-weighted mean of the ACAG annual grid cells (0.01 degree) under the district.",
+    "origin": "computed"
+   },
+   "city": {
+    "how_ar": "متوسط الدوائر مرجح بالسكان، باتفاقية الهدف 11.6.2.",
+    "how_en": "Population-weighted mean of the districts, the SDG 11.6.2 convention.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "acag-pm25"
+   ]
+  },
+  "VAR_POP_PT_ACCESS": {
+   "area": {
+    "how_ar": "يُوزَّع سكان الدائرة على مبانيها بحسب الحجم؛ الحصة الواقعة ضمن 500 متر من موقف حافلة أو ترام أو 1000 متر من محطة مترو أو قطار أو عبّارة مضروبة في سكان الدائرة المنشورين في التعداد. مسافة خط مستقيم وشبكة مواقف اليوم، فهي تقدير قريب من مؤشر الهدف 11.2.1 لا منهجه الرسمي.",
+    "how_en": "District population distributed over its buildings by volume; the share within 500 m of a bus or tram stop or 1,000 m of a metro, rail or ferry stop, times the district's published census population. Straight-line distance and today's stop network, so an estimate, close to SDG 11.2.1 but not its method.",
+    "origin": "computed"
+   },
+   "city": {
+    "how_ar": "مجموع تقديرات الدوائر.",
+    "how_en": "Sum of the district estimates.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "osm-stops",
+    "osm-buildings",
+    "insee-rp2021-pop"
+   ]
+  },
+  "VAR_POP_TOTAL": {
+   "area": {
+    "how_ar": "سكان INSEE لتعداد 2021 على مستوى IRIS (P21_POP) مجموعين على وحدات IRIS التابعة للدائرة؛ أعداد منشورة مأخوذة كما هي بعد التجميع.",
+    "how_en": "The INSEE RP2021 IRIS population (P21_POP) summed over the IRIS nesting in the arrondissement; published counts, taken unchanged once aggregated.",
+    "origin": "published"
+   },
+   "city": {
+    "how_ar": "مجموع الدوائر العشرين؛ يُتحقق من مساواة المجموع لسكان باريس البلدي المنشور في تعداد INSEE 2021، وهو 2,133,111.",
+    "how_en": "Sum of the 20 districts; the total is asserted equal to the published INSEE RP2021 municipal population of Paris, 2,133,111.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "insee-rp2021-pop"
+   ]
+  },
+  "VAR_TRAFFIC_FATALITIES": {
+   "area": {
+    "how_ar": "لا تُنشر على مستوى الدائرة؛ يُحسب عدد BAAC لجماعة باريس كاملة فقط.",
+    "how_en": "Not published per district; the BAAC count is made for the commune of Paris as a whole only.",
+    "origin": "published"
+   },
+   "city": {
+    "how_ar": "عدد المستخدمين القتلى (grav 2) في حوادث BAAC 2021 الواقعة تحت رموز دوائر باريس العشرين من 75101 إلى 75120.",
+    "how_en": "Count of killed usagers (grav 2) in BAAC 2021 accidents located under the twenty Paris arrondissement codes 75101 to 75120.",
+    "origin": "published"
+   },
+   "inputs": [
+    "onisr-baac"
+   ]
+  },
+  "VAR_URBAN_AREA_SQKM": {
+   "area": {
+    "how_ar": "المساحة الجيوديسية لمحيط الدائرة في ملف دوائر مدينة باريس.",
+    "how_en": "Geodesic area of the district perimeter in the Ville de Paris arrondissements file.",
+    "origin": "computed"
+   },
+   "city": {
+    "how_ar": "مجموع مساحات الدوائر.",
+    "how_en": "Sum of the district areas.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "paris-arrondissements"
+   ]
+  }
+ }
+}

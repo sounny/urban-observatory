@@ -922,6 +922,28 @@ EXTRA_CITY_CONFIGS = [
         },
         "sources_heading": "Sources of the Gainesville data",
     },
+    {
+        "id": "paris",
+        "name_ar": "باريس",
+        "name_en": "Paris",
+        "country_ar": "فرنسا",
+        "country_en": "France",
+        "period": "2021",
+        "center": [2.352, 48.857], "zoom": 11,
+        "boundaries": "districts.geojson",
+        "owner_map": {
+            "OWNER_NATIONAL_STATISTICS": "insee",
+            "OWNER_MUNICIPAL_PLANNING": "apur",
+            "OWNER_TRANSPORT_AUTHORITY": "ile_de_france_mobilites",
+            "OWNER_ENVIRONMENT_AUTHORITY": "airparif",
+            "OWNER_WATER_UTILITY": "eau_de_paris",
+            "OWNER_WASTE_AUTHORITY": "ville_de_paris",
+            "OWNER_SERVICE_DELIVERY_UNIT": "ville_de_paris",
+        },
+        "sources_heading": "Sources of the Paris data",
+        "sources_tail": "licence-ouverte",
+        "sources_tail_note": "The district boundaries are the arrondissements of the Ville de Paris, published on Paris Open Data under the Licence Ouverte 2.0: https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+    },
 ]
 
 
@@ -1449,6 +1471,15 @@ def osm_sources_tail(city_id, note):
             "", f"  cities/{city_id}/areas.geojson", *osm_layer_files(city_id), ""]
 
 
+def licence_ouverte_sources_tail(city_id, note):
+    """The closing sections for a city whose boundaries are Licence Ouverte
+    data (Paris): the boundary terms block, then the OSM layers block."""
+    bar = "-" * 78
+    return ["", bar, "Files made from the city's boundaries", bar, "",
+            textwrap.fill(note, 78, break_long_words=False, break_on_hyphens=False),
+            "", f"  cities/{city_id}/areas.geojson", *osm_layers_block(city_id), ""]
+
+
 def main():
     owners = build_owners()
     frameworks = build_frameworks()
@@ -1525,6 +1556,8 @@ def main():
             json.dump(registry, fh, ensure_ascii=False, separators=(",", ":"))
         if cfg.get("sources_tail") == "osm":
             tail = osm_sources_tail(city_id, cfg["sources_tail_note"])
+        elif cfg.get("sources_tail") == "licence-ouverte":
+            tail = licence_ouverte_sources_tail(city_id, cfg["sources_tail_note"])
         else:
             tail = census_sources_tail(city_id)
         text_parts.append(sources_text(

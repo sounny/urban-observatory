@@ -2224,3 +2224,247 @@ Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap
   https://openfreemap.org  https://openmaptiles.org
   https://www.openstreetmap.org/copyright
 
+
+Sources of the Paris data
+Urban Observatory, https://obs.autos
+
+Where the numbers and map layers in this folder come from, under which
+license, and which values the Urban Observatory computed. Licenses checked on
+the providers' pages on 2027-01-02. The site's MIT license does not cover this
+data. The same list, in Arabic and English:
+https://obs.autos/?lang=en#/sources
+
+------------------------------------------------------------------------------
+Inputs
+------------------------------------------------------------------------------
+
+Arrondissement boundaries of Paris, 2026
+  Provider      Ville de Paris
+  Dataset       Arrondissements, Paris Open Data
+  Code          arrondissements
+  Address       https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/arrondissements/exports/geojson
+  Page          https://opendata.paris.fr/explore/dataset/arrondissements/
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: 20 features downloaded and
+                parsed, INSEE codes 75101 to 75120, one Polygon each.
+  License       Licence Ouverte 2.0,
+                https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Confirmed at  https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Note          The 20 arrondissement polygons as the city publishes them; the
+                Bois de Boulogne sits in the 16th and the Bois de Vincennes in
+                the 12th, as published.
+
+Census population 2021 by IRIS, 2021
+  Provider      Institut national de la statistique et des etudes economiques
+                (INSEE)
+  Dataset       Recensement de la population 2021, base infracommunale (IRIS),
+                Evolution et structure de la population
+  Code          base-ic-evol-struct-pop-2021, P21_POP
+  Address       https://www.insee.fr/fr/statistiques/fichier/8268806/base-ic-evol-struct-pop-2021_csv.zip
+  Page          https://www.insee.fr/fr/statistiques/8268806
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The 20 arrondissement sums
+                total 2,133,111, exactly the published INSEE RP2021 municipal
+                population of Paris; the fetch tool asserts this before
+                writing.
+  License       Licence Ouverte 2.0,
+                https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Confirmed at  https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Note          IRIS-level census counts; each of Paris's 992 IRIS nests in
+                exactly one arrondissement via its COM code, and the district
+                figure is the sum of its IRIS.
+
+Census households 2021 by IRIS, 2021
+  Provider      Institut national de la statistique et des etudes economiques
+                (INSEE)
+  Dataset       Recensement de la population 2021, base infracommunale (IRIS),
+                Couples - Familles - Menages
+  Code          base-ic-couples-familles-menages-2021, C21_MEN
+  Address       https://www.insee.fr/fr/statistiques/fichier/8268828/base-ic-couples-familles-menages-2021_csv.zip
+  Page          https://www.insee.fr/fr/statistiques/8268828
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: Summed over the same 992
+                Paris IRIS as the population base; city total 1,129,616.9
+                households.
+  License       Licence Ouverte 2.0,
+                https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Confirmed at  https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Note          Household counts on the same IRIS geography as the population
+                base; census counts at this level are weighted estimates,
+                which is why the district figures keep one decimal.
+
+Public transport stops
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          poi: bus, railway, ferry_terminal
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-02
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          The network at download time, in the 20 districts and up to
+                1.2 km around them, applied to every year: 4,605 stops (4,093
+                bus, 286 metro, 145 tram, 60 rail, 21 ferry).
+
+Building footprints with heights
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          building (render_height)
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-02
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          99,268 buildings in the 20 districts; heights from the
+                OpenStreetMap height tag or 6 m where absent, as in
+                Amsterdam's layer tool.
+
+Public green space polygons
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          landcover: park, recreation_ground, village_green, wood, large
+                grass
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     2027-01-02
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          516 public-green polygons after merging and clipping to the
+                districts, at the same thresholds as Amsterdam's.
+
+Annual mean PM2.5 on a 0.01 degree grid, 2021
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25 annual mean, 0.01 degree grid
+  Address       https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/EU/
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2027-01-02
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://creativecommons.org/licenses/by/4.0/
+  Note          A modelled estimate from satellite aerosol optical depth, a
+                chemical transport model and ground monitors; the
+                peer-reviewed global product at about 1 km grain, as used for
+                the other non-Amsterdam cities.
+
+Road accident deaths in Paris, 2021
+  Provider      Observatoire national interministeriel de la securite routiere
+                (ONISR)
+  Dataset       Bases de donnees annuelles des accidents corporels de la
+                circulation routiere (BAAC)
+  Code          carcteristiques + usagers, commune codes 75101-75120, grav 2
+  Address       https://www.data.gouv.fr/api/1/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2024/
+  Page          https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2024/
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: Counted independently from
+                the same files a second time with the same result, 45.
+  License       Licence Ouverte 2.0,
+                https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Confirmed at  https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+  Note          The BAAC files record Paris accidents under the twenty
+                arrondissement codes 75101 to 75120, not under 75056; the
+                count sums killed usagers (grav 2) across all twenty codes: 45
+                people in 2021.
+
+------------------------------------------------------------------------------
+Published or computed
+------------------------------------------------------------------------------
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Sum of the OpenStreetMap
+                public-green polygons (parks, recreation grounds, woods, large
+                lawns) inside the district, measured in a local metric plane;
+                today's network applied to every year.
+  Whole city    computed by the Urban Observatory. Sum of the districts.
+  From          Public green space polygons
+
+Total households (VAR_HOUSEHOLDS_TOTAL)
+  Districts     published by the provider. The INSEE RP2021 IRIS household
+                count (C21_MEN) summed over the IRIS nesting in the
+                arrondissement.
+  Whole city    computed by the Urban Observatory. Sum of the 20 districts.
+  From          Census households 2021 by IRIS
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Area-weighted mean of the
+                ACAG annual grid cells (0.01 degree) under the district.
+  Whole city    computed by the Urban Observatory. Population-weighted mean of
+                the districts, the SDG 11.6.2 convention.
+  From          Annual mean PM2.5 on a 0.01 degree grid
+
+Population with convenient public transport access (VAR_POP_PT_ACCESS)
+  Districts     computed by the Urban Observatory. District population
+                distributed over its buildings by volume; the share within 500
+                m of a bus or tram stop or 1,000 m of a metro, rail or ferry
+                stop, times the district's published census population.
+                Straight-line distance and today's stop network, so an
+                estimate, close to SDG 11.2.1 but not its method.
+  Whole city    computed by the Urban Observatory. Sum of the district
+                estimates.
+  From          Public transport stops; Building footprints with heights;
+                Census population 2021 by IRIS
+
+Total urban population (VAR_POP_TOTAL)
+  Districts     published by the provider. The INSEE RP2021 IRIS population
+                (P21_POP) summed over the IRIS nesting in the arrondissement;
+                published counts, taken unchanged once aggregated.
+  Whole city    computed by the Urban Observatory. Sum of the 20 districts;
+                the total is asserted equal to the published INSEE RP2021
+                municipal population of Paris, 2,133,111.
+  From          Census population 2021 by IRIS
+
+Road traffic fatalities (VAR_TRAFFIC_FATALITIES)
+  Districts     published by the provider. Not published per district; the
+                BAAC count is made for the commune of Paris as a whole only.
+  Whole city    published by the provider. Count of killed usagers (grav 2) in
+                BAAC 2021 accidents located under the twenty Paris
+                arrondissement codes 75101 to 75120.
+  From          Road accident deaths in Paris
+
+Urban area (VAR_URBAN_AREA_SQKM)
+  Districts     computed by the Urban Observatory. Geodesic area of the
+                district perimeter in the Ville de Paris arrondissements file.
+  Whole city    computed by the Urban Observatory. Sum of the district areas.
+  From          Arrondissement boundaries of Paris
+
+------------------------------------------------------------------------------
+Comparing years
+------------------------------------------------------------------------------
+
+Paris ships one period, the 2021 census (RP2021); with a single vintage there
+is no change figure to read, and none is shown.
+
+------------------------------------------------------------------------------
+Files made from the city's boundaries
+------------------------------------------------------------------------------
+
+The district boundaries are the arrondissements of the Ville de Paris,
+published on Paris Open Data under the Licence Ouverte 2.0:
+https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf
+
+  cities/paris/areas.geojson
+
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The data files below are extracts of
+that database and are available under the same license:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/paris/layers/parks.geojson
+  cities/paris/layers/transit.geojson
+  cities/paris/layers/stations.geojson
+  cities/paris/layers/stops.json
+  cities/paris/layers/buildings/
+  cities/paris/layers/twin/
+
+Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap
+  https://openfreemap.org  https://openmaptiles.org
+  https://www.openstreetmap.org/copyright
+
