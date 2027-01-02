@@ -1695,7 +1695,7 @@ Urban Observatory, https://obs.autos
 
 Where the numbers and map layers in this folder come from, under which
 license, and which values the Urban Observatory computed. Licenses checked on
-the providers' pages on 2027-01-01. The site's MIT license does not cover this
+the providers' pages on 2027-01-02. The site's MIT license does not cover this
 data. The same list, in Arabic and English:
 https://obs.autos/?lang=en#/sources
 
@@ -1711,7 +1711,7 @@ ACS 2023 population by place within county and by county (table B01003), 2023
   Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat
   Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
   Retrieved     2026-12-30
-  Compared      with the provider on 2027-01-01: The app's district sums equal
+  Compared      with the provider on 2027-01-02: The app's district sums equal
                 the two counties' published totals in the same file exactly
                 (326,027 in 2023).
   License       US Census Bureau open data (public domain),
@@ -1867,6 +1867,48 @@ Road traffic deaths by county (FARS accident file), 2021-2023
                 County (1) and Levy County (75), Florida (12). The 2023
                 national file sums to 41,025 deaths, the tool's control total.
 
+ACS 2021 households with complete plumbing by place within county and by county (table B25049), 2021
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2021.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the two counties' published complete-plumbing totals exactly,
+                and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
+ACS 2023 households with complete plumbing by place within county and by county (table B25049), 2023
+  Provider      US Census Bureau
+  Dataset       American Community Survey 5-year estimates, table-based
+                summary file
+  Code          ACSDT5Y2023.B25049
+  Address       https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25049.dat
+  Page          https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  Retrieved     2027-01-02
+  Compared      with the provider on 2027-01-02: The app's district sums equal
+                the two counties' published complete-plumbing totals exactly,
+                and the table's own total (E001) equals the B25003
+                occupied-unit count county by county.
+  License       US Census Bureau open data (public domain),
+                https://www.census.gov/about/policies/open-data.html
+  Confirmed at  https://www.census.gov/about/policies/open-data.html
+  Note          Complete plumbing in the Census Bureau's definition means hot
+                and cold piped water, a flush toilet, and a bathtub or shower,
+                so a unit with complete plumbing is piped-water connected by
+                definition. The plainer plumbing table B25047 cannot be used
+                here: its universe is all housing units including vacant ones.
+
 ------------------------------------------------------------------------------
 Published or computed
 ------------------------------------------------------------------------------
@@ -1948,6 +1990,22 @@ Urban area (VAR_URBAN_AREA_SQKM)
   Whole city    computed by the Urban Observatory. Sum of the district areas.
   From          Florida incorporated place boundaries, TIGER/Line 2024; United
                 States county boundaries, TIGER/Line 2024
+
+Households connected to safe water service (VAR_WATER_CONNECTED_HH)
+  Districts     computed by the Urban Observatory. Place districts: the Urban
+                Observatory's sums of the Census Bureau's published
+                place-within-county figures for occupied units with complete
+                plumbing facilities (table B25049, owner and renter occupied)
+                across the two counties. Remainder districts: the published
+                county total minus the parts of the places shown as districts
+                in that county.
+  Whole city    computed by the Urban Observatory. Sum of the districts shown;
+                the districts partition the two counties completely.
+  From          ACS 2021 households with complete plumbing by place within
+                county and by county (table B25049); ACS 2023 households with
+                complete plumbing by place within county and by county (table
+                B25049); Florida incorporated place boundaries, TIGER/Line
+                2024; United States county boundaries, TIGER/Line 2024
 
 ------------------------------------------------------------------------------
 Comparing years
