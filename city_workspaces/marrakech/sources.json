@@ -1,1 +1,255 @@
-{"checked":"2026-12-30","city":"marrakech","comparisons":[{"any_two_years":true,"areas":["city"],"id":"two-full-censuses","note_ar":"الفترتان تعدادان كاملان يفصل بينهما عشر سنوات (الإحصاء العام للسكان والسكنى 2014 و2024)، لا عينتا مسح متداخلتان، لذا فإن التغير بينهما نمو أو تراجع حقيقي على مدى العقد. الوحدات العشر هي نفسها في التعدادين؛ المشور-القصبة بلدية مستقلة محسوبة وحدها في التعدادين ومدرجة كحي في الفترتين، فيبقى الإطار متماثل الأساس.","note_en":"The two periods are complete censuses ten years apart (RGPH 2014 and RGPH 2024), not overlapping survey windows, so a change between them is real growth or decline over the decade. The ten units are the same at both censuses; Mechouar-Kasba is a separate municipality counted on its own in both tables and is a district in both periods, so the frame is like for like.","page":null,"short_ar":"تعدادان كاملان","short_en":"Two full censuses","values":"*"}],"inputs":[{"address":"https://www.hcp.ma/file/242341/","code":"RGPH 2024, decret 2.24.1009","compared_ar":"كل أرقام الأحياء العشرة مطابقة للجدول المنشور؛ المقاطعات الخمس مجموعها يساوي تمامًا سطر جماعة مراكش (1,002,697 نسمة و268,925 أسرة)، والمغاربة زائد الأجانب يساوي السكان في كل سطر مستعمل.","compared_en":"All ten district figures match the printed table; the five arrondissements sum exactly to the Commune de Marrakech row (1,002,697 people, 268,925 households), and Moroccans plus foreigners equal the population on every row used.","dataset":"Population legale du Royaume du Maroc selon les resultats du RGPH 2024, format EXCEL","id":"hcp-rgph-2024","license":"hcp-terms","license_page":"https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html","name_ar":"السكان القانونيون حسب نتائج الإحصاء العام للسكان والسكنى 2024 (ملف إكسل)","name_en":"Legal population from the RGPH 2024 census results (Excel file)","note_ar":"الجدول الرسمي المثبت بالمرسوم 2.24.1009: السكان والأسر حسب الجماعة والمقاطعة. تُقرأ الأرقام من ملف المندوبية نفسه لا من أي تجميع ثانوي.","note_en":"The official table fixed by decree 2.24.1009: population and households by commune and arrondissement. The figures are read from the HCP's own file, not from any secondary compilation.","page":"https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral","provider_ar":"المندوبية السامية للتخطيط","provider_en":"Haut-Commissariat au Plan (HCP)","retrieved":"2026-12-30","years":"2024"},{"address":"https://www.hcp.ma/file/230037/","code":"RGPH 2014, population legale","compared_ar":"كل سطر مستعمل يحقق المغاربة زائد الأجانب يساوي السكان؛ والمقاطعات الخمس زائد المشور-القصبة مجموعها 928,850، وهو الرقم المنشور لبلدية مراكش سنة 2014.","compared_en":"Every row used satisfies Moroccans plus foreigners equals population; the five arrondissements plus Mechouar-Kasba sum to 928,850, the figure published for the Marrakech municipality in 2014.","dataset":"Recensement General de la Population et de l'Habitat de 2014: Population Legale du Maroc (PDF, 136 pages)","id":"hcp-rgph-2014","license":"hcp-terms","license_page":"https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html","name_ar":"السكان القانونيون حسب نتائج الإحصاء العام للسكان والسكنى 2014 (ملف PDF)","name_en":"Legal population from the RGPH 2014 census results (PDF file)","note_ar":"الجدول الرسمي لسنة 2014 بصيغة PDF؛ استُخرجت أسطر الوحدات العشر بتحويل النص مع الحفاظ على التخطيط وتحقق منها حسابيًا داخل أداة الجلب.","note_en":"The official 2014 table as a PDF; the ten units' rows were extracted with a layout-preserving text conversion and checked arithmetically inside the fetch script.","page":"https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral","provider_ar":"المندوبية السامية للتخطيط","provider_en":"Haut-Commissariat au Plan (HCP)","retrieved":"2026-12-30","years":"2014"},{"address":"https://www.openstreetmap.org/copyright","code":"OSM relations 2799527, 2799528, 2799529, 2799533, 2799534, 2799537, 2824264, 2824271, 2824277, 2824278","dataset":"OpenStreetMap administrative boundaries, read through the Overpass API","id":"osm-boundaries","license":"odbl-1.0","license_page":"https://www.openstreetmap.org/copyright","name_ar":"حدود المقاطعات والجماعات في خريطة الشارع المفتوحة","name_en":"Arrondissement and commune boundaries in OpenStreetMap","note_ar":"المغرب لا ينشر ملف حدود رسميًا مفتوحًا لهذه الوحدات أمكن الحصول عليه، لذا تأتي الحدود من خريطة الشارع المفتوحة ومساحات الأحياء المحسوبة منها موسومة بأنها مقدرة.","note_en":"Morocco publishes no open official boundary file for these units that this project could obtain, so the boundaries come from OpenStreetMap and the district areas computed from them are labelled estimated.","page":"https://overpass-api.de/","provider_ar":"مساهمو خريطة الشارع المفتوحة","provider_en":"OpenStreetMap contributors","retrieved":"2026-12-30","years":"2026"}],"licenses":{"hcp-terms":{"name":"Haut-Commissariat au Plan, open publication with attribution","url":"https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html"},"odbl-1.0":{"name":"ODbL 1.0","url":"https://opendatacommons.org/licenses/odbl/1-0/"}},"values":{"VAR_HOUSEHOLDS_TOTAL":{"area":{"how_ar":"عدد الأسر القانوني كما نشرته المندوبية السامية للتخطيط لكل مقاطعة أو جماعة في تعدادي 2014 و2024، مأخوذ كما هو.","how_en":"The legal household count published by the HCP for each arrondissement or commune in the 2014 and 2024 censuses, taken unchanged.","origin":"published"},"city":{"how_ar":"مجموع الأحياء العشرة المعروضة؛ الإطار هو المنطقة الحضرية لمراكش كما يعرفها هذا السجل، لا العمالة بكاملها.","how_en":"Sum of the ten districts shown; the frame is the Marrakech urban area as this registry defines it, not the whole prefecture.","origin":"computed"},"inputs":["hcp-rgph-2014","hcp-rgph-2024"]},"VAR_POP_TOTAL":{"area":{"how_ar":"السكان القانونيون كما نشرتهم المندوبية السامية للتخطيط لكل مقاطعة أو جماعة في تعدادي 2014 و2024، مأخوذون كما هم. لا تخصيص بشبكة ولا تقدير.","how_en":"The legal population published by the HCP for each arrondissement or commune in the 2014 and 2024 censuses, taken unchanged. No grid allocation and no estimation.","origin":"published"},"city":{"how_ar":"مجموع الأحياء العشرة المعروضة؛ الإطار هو المنطقة الحضرية لمراكش كما يعرفها هذا السجل، لا العمالة بكاملها (1,571,580 نسمة سنة 2024).","how_en":"Sum of the ten districts shown; the frame is the Marrakech urban area as this registry defines it, not the whole prefecture (1,571,580 people in 2024).","origin":"computed"},"inputs":["hcp-rgph-2014","hcp-rgph-2024"]},"VAR_URBAN_AREA_SQKM":{"area":{"how_ar":"المساحة الجيوديسية لمحيط الحي في خريطة الشارع المفتوحة. الحدود بيانات مجتمعية لا ملف رسمي، لذا القيمة مقدرة.","how_en":"Geodesic area of the district perimeter in OpenStreetMap. The boundaries are community data, not an official file, so the value is estimated.","origin":"computed"},"city":{"how_ar":"مجموع مساحات الأحياء.","how_en":"Sum of the district areas.","origin":"computed"},"inputs":["osm-boundaries"]}}}
+{
+ "checked": "2027-01-01",
+ "city": "marrakech",
+ "comparisons": [
+  {
+   "any_two_years": true,
+   "areas": [
+    "city"
+   ],
+   "id": "two-full-censuses",
+   "note_ar": "الفترتان تعدادان كاملان يفصل بينهما عشر سنوات (الإحصاء العام للسكان والسكنى 2014 و2024)، لا عينتا مسح متداخلتان، لذا فإن التغير بينهما نمو أو تراجع حقيقي على مدى العقد. الوحدات العشر هي نفسها في التعدادين؛ المشور-القصبة بلدية مستقلة محسوبة وحدها في التعدادين ومدرجة كحي في الفترتين، فيبقى الإطار متماثل الأساس.",
+   "note_en": "The two periods are complete censuses ten years apart (RGPH 2014 and RGPH 2024), not overlapping survey windows, so a change between them is real growth or decline over the decade. The ten units are the same at both censuses; Mechouar-Kasba is a separate municipality counted on its own in both tables and is a district in both periods, so the frame is like for like.",
+   "page": null,
+   "short_ar": "تعدادان كاملان",
+   "short_en": "Two full censuses",
+   "values": "*"
+  }
+ ],
+ "inputs": [
+  {
+   "address": "https://www.hcp.ma/file/242341/",
+   "code": "RGPH 2024, decret 2.24.1009",
+   "compared_ar": "كل أرقام الأحياء العشرة مطابقة للجدول المنشور؛ المقاطعات الخمس مجموعها يساوي تمامًا سطر جماعة مراكش (1,002,697 نسمة و268,925 أسرة)، والمغاربة زائد الأجانب يساوي السكان في كل سطر مستعمل.",
+   "compared_en": "All ten district figures match the printed table; the five arrondissements sum exactly to the Commune de Marrakech row (1,002,697 people, 268,925 households), and Moroccans plus foreigners equal the population on every row used.",
+   "dataset": "Population legale du Royaume du Maroc selon les resultats du RGPH 2024, format EXCEL",
+   "id": "hcp-rgph-2024",
+   "license": "hcp-terms",
+   "license_page": "https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html",
+   "name_ar": "السكان القانونيون حسب نتائج الإحصاء العام للسكان والسكنى 2024 (ملف إكسل)",
+   "name_en": "Legal population from the RGPH 2024 census results (Excel file)",
+   "note_ar": "الجدول الرسمي المثبت بالمرسوم 2.24.1009: السكان والأسر حسب الجماعة والمقاطعة. تُقرأ الأرقام من ملف المندوبية نفسه لا من أي تجميع ثانوي.",
+   "note_en": "The official table fixed by decree 2.24.1009: population and households by commune and arrondissement. The figures are read from the HCP's own file, not from any secondary compilation.",
+   "page": "https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral",
+   "provider_ar": "المندوبية السامية للتخطيط",
+   "provider_en": "Haut-Commissariat au Plan (HCP)",
+   "retrieved": "2026-12-30",
+   "years": "2024"
+  },
+  {
+   "address": "https://www.hcp.ma/file/230037/",
+   "code": "RGPH 2014, population legale",
+   "compared_ar": "كل سطر مستعمل يحقق المغاربة زائد الأجانب يساوي السكان؛ والمقاطعات الخمس زائد المشور-القصبة مجموعها 928,850، وهو الرقم المنشور لبلدية مراكش سنة 2014.",
+   "compared_en": "Every row used satisfies Moroccans plus foreigners equals population; the five arrondissements plus Mechouar-Kasba sum to 928,850, the figure published for the Marrakech municipality in 2014.",
+   "dataset": "Recensement General de la Population et de l'Habitat de 2014: Population Legale du Maroc (PDF, 136 pages)",
+   "id": "hcp-rgph-2014",
+   "license": "hcp-terms",
+   "license_page": "https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html",
+   "name_ar": "السكان القانونيون حسب نتائج الإحصاء العام للسكان والسكنى 2014 (ملف PDF)",
+   "name_en": "Legal population from the RGPH 2014 census results (PDF file)",
+   "note_ar": "الجدول الرسمي لسنة 2014 بصيغة PDF؛ استُخرجت أسطر الوحدات العشر بتحويل النص مع الحفاظ على التخطيط وتحقق منها حسابيًا داخل أداة الجلب.",
+   "note_en": "The official 2014 table as a PDF; the ten units' rows were extracted with a layout-preserving text conversion and checked arithmetically inside the fetch script.",
+   "page": "https://www.hcp.ma/downloads/?tag=Recensement+g%C3%A9n%C3%A9ral",
+   "provider_ar": "المندوبية السامية للتخطيط",
+   "provider_en": "Haut-Commissariat au Plan (HCP)",
+   "retrieved": "2026-12-30",
+   "years": "2014"
+  },
+  {
+   "address": "https://www.openstreetmap.org/copyright",
+   "code": "OSM relations 2799527, 2799528, 2799529, 2799533, 2799534, 2799537, 2824264, 2824271, 2824277, 2824278",
+   "dataset": "OpenStreetMap administrative boundaries, read through the Overpass API",
+   "id": "osm-boundaries",
+   "license": "odbl-1.0",
+   "license_page": "https://www.openstreetmap.org/copyright",
+   "name_ar": "حدود المقاطعات والجماعات في خريطة الشارع المفتوحة",
+   "name_en": "Arrondissement and commune boundaries in OpenStreetMap",
+   "note_ar": "المغرب لا ينشر ملف حدود رسميًا مفتوحًا لهذه الوحدات أمكن الحصول عليه، لذا تأتي الحدود من خريطة الشارع المفتوحة ومساحات الأحياء المحسوبة منها موسومة بأنها مقدرة.",
+   "note_en": "Morocco publishes no open official boundary file for these units that this project could obtain, so the boundaries come from OpenStreetMap and the district areas computed from them are labelled estimated.",
+   "page": "https://overpass-api.de/",
+   "provider_ar": "مساهمو خريطة الشارع المفتوحة",
+   "provider_en": "OpenStreetMap contributors",
+   "retrieved": "2026-12-30",
+   "years": "2026"
+  },
+  {
+   "address": "https://tiles.openfreemap.org/planet",
+   "code": "poi: bus, railway, ferry_terminal",
+   "dataset": "OpenStreetMap",
+   "id": "osm-stops",
+   "license": "odbl-1.0",
+   "license_page": "https://www.openstreetmap.org/copyright",
+   "name_ar": "محطات ومواقف النقل العام",
+   "name_en": "Public transport stops",
+   "note_ar": "الشبكة وقت التنزيل، في الأحياء الـ 10 وحتى 1.2 كم حولها، مطبّقة على كل السنوات: 894 موقف حافلات ومحطتا قطار. لا ترام ولا مترو في مراكش.",
+   "note_en": "The network at download time, in the 10 districts and up to 1.2 km around them, applied to every year: 894 bus stops and 2 rail stops. Marrakech has no tram or metro.",
+   "page": "https://openfreemap.org/",
+   "provider_ar": "مساهمو OpenStreetMap، عبر OpenFreeMap وOpenMapTiles",
+   "provider_en": "OpenStreetMap contributors, through OpenFreeMap and OpenMapTiles",
+   "retrieved": "2027-01-01",
+   "years": null
+  },
+  {
+   "address": "https://tiles.openfreemap.org/planet",
+   "code": "building (render_height)",
+   "dataset": "OpenStreetMap",
+   "id": "osm-buildings",
+   "license": "odbl-1.0",
+   "license_page": "https://www.openstreetmap.org/copyright",
+   "name_ar": "بصمات المباني وارتفاعاتها",
+   "name_en": "Building footprints with heights",
+   "note_ar": "113,942 مبنى في الأحياء الـ 10؛ الارتفاع من وسم الارتفاع في OpenStreetMap أو 6 أمتار عند غيابه، كما في أداة طبقات أمستردام.",
+   "note_en": "113,942 buildings in the 10 districts; heights from the OpenStreetMap height tag or 6 m where absent, as in Amsterdam's layer tool.",
+   "page": "https://openfreemap.org/",
+   "provider_ar": "مساهمو OpenStreetMap، عبر OpenFreeMap وOpenMapTiles",
+   "provider_en": "OpenStreetMap contributors, through OpenFreeMap and OpenMapTiles",
+   "retrieved": "2027-01-01",
+   "years": null
+  },
+  {
+   "address": "https://tiles.openfreemap.org/planet",
+   "code": "landcover: park, recreation_ground, village_green, wood, large grass",
+   "dataset": "OpenStreetMap",
+   "id": "osm-green",
+   "license": "odbl-1.0",
+   "license_page": "https://www.openstreetmap.org/copyright",
+   "name_ar": "المساحات الخضراء العامة",
+   "name_en": "Public green space polygons",
+   "note_ar": "237 مضلعًا أخضر عامًا بعد الدمج والقص عند حدود الأحياء، بالعتبات نفسها المستخدمة في أمستردام.",
+   "note_en": "237 public-green polygons after merging and clipping to the districts, at the same thresholds as Amsterdam's.",
+   "page": "https://openfreemap.org/",
+   "provider_ar": "مساهمو OpenStreetMap، عبر OpenFreeMap وOpenMapTiles",
+   "provider_en": "OpenStreetMap contributors, through OpenFreeMap and OpenMapTiles",
+   "retrieved": "2027-01-01",
+   "years": null
+  },
+  {
+   "address": "https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/AF/",
+   "code": "CNNPM25 annual mean, 0.01 degree grid",
+   "dataset": "SatPM2.5 V6.GL.03",
+   "id": "acag-pm25",
+   "license": "cc-by-4.0",
+   "license_page": "https://creativecommons.org/licenses/by/4.0/",
+   "name_ar": "المتوسط السنوي للجسيمات PM2.5 على شبكة 0.01 درجة",
+   "name_en": "Annual mean PM2.5 on a 0.01 degree grid",
+   "note_ar": "تقدير نموذجي من عمق aerosol الأقمار الصناعية ونموذج نقل كيميائي وأجهزة رصد أرضية؛ لا توجد شبكة وطنية منشورة بدقة 1 كم لمراكش كما هي شبكة RIVM لأمستردام، فهذا هو المنتج العالمي المحكّم بالمقاس نفسه تقريبًا.",
+   "note_en": "A modelled estimate from satellite aerosol optical depth, a chemical transport model and ground monitors; no published national 1 km grid covers Marrakech as RIVM's covers Amsterdam, so this is the peer-reviewed global product at the same grain.",
+   "page": "https://www.satpm.org/v6-gl-03",
+   "provider_ar": "مجموعة تحليل تكوين الغلاف الجوي (ACAG)، جامعة واشنطن في سانت لويس",
+   "provider_en": "Atmospheric Composition Analysis Group (ACAG), Washington University in St. Louis",
+   "retrieved": "2027-01-01",
+   "years": "2014-2024"
+  }
+ ],
+ "licenses": {
+  "cc-by-4.0": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "hcp-terms": {
+   "name": "Haut-Commissariat au Plan, open publication with attribution",
+   "url": "https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html"
+  },
+  "odbl-1.0": {
+   "name": "ODbL 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+  }
+ },
+ "values": {
+  "VAR_GREEN_SPACE_SQM": {
+   "area": {
+    "how_ar": "مجموع مضلعات الخضرة العامة في OpenStreetMap (حدائق وأراضي ترفيه وغابات ومروج كبيرة) داخل الحي، مقاسة في مستوى متري محلي؛ شبكة اليوم مطبّقة على كل السنوات.",
+    "how_en": "Sum of the OpenStreetMap public-green polygons (parks, recreation grounds, woods, large lawns) inside the district, measured in a local metric plane; today's network applied to every year.",
+    "origin": "computed"
+   },
+   "city": {
+    "how_ar": "مجموع الأحياء.",
+    "how_en": "Sum of the districts.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "osm-green"
+   ]
+  },
+  "VAR_HOUSEHOLDS_TOTAL": {
+   "area": {
+    "how_ar": "عدد الأسر القانوني كما نشرته المندوبية السامية للتخطيط لكل مقاطعة أو جماعة في تعدادي 2014 و2024، مأخوذ كما هو.",
+    "how_en": "The legal household count published by the HCP for each arrondissement or commune in the 2014 and 2024 censuses, taken unchanged.",
+    "origin": "published"
+   },
+   "city": {
+    "how_ar": "مجموع الأحياء العشرة المعروضة؛ الإطار هو المنطقة الحضرية لمراكش كما يعرفها هذا السجل، لا العمالة بكاملها.",
+    "how_en": "Sum of the ten districts shown; the frame is the Marrakech urban area as this registry defines it, not the whole prefecture.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "hcp-rgph-2014",
+    "hcp-rgph-2024"
+   ]
+  },
+  "VAR_PM25_ANNUAL": {
+   "area": {
+    "how_ar": "متوسط مرجّح بالمساحة لخلايا شبكة ACAG السنوية (0.01 درجة) الواقعة تحت الحي.",
+    "how_en": "Area-weighted mean of the ACAG annual grid cells (0.01 degree) under the district.",
+    "origin": "computed"
+   },
+   "city": {
+    "how_ar": "متوسط الأحياء مرجّح بالسكان، باتفاقية الهدف 11.6.2.",
+    "how_en": "Population-weighted mean of the districts, the SDG 11.6.2 convention.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "acag-pm25"
+   ]
+  },
+  "VAR_POP_PT_ACCESS": {
+   "area": {
+    "how_ar": "يُوزَّع سكان الحي على مبانيه بحسب الحجم؛ الحصة الواقعة ضمن 500 متر من موقف حافلة أو 1000 متر من محطة قطار مضروبة في سكان الحي المنشورين في التعداد. مسافة خط مستقيم وشبكة مواقف اليوم، فهي تقدير قريب من مؤشر الهدف 11.2.1 لا منهجه الرسمي.",
+    "how_en": "District population distributed over its buildings by volume; the share within 500 m of a bus stop or 1,000 m of a rail station, times the district's published census population. Straight-line distance and today's stop network, so an estimate, close to SDG 11.2.1 but not its method.",
+    "origin": "computed"
+   },
+   "city": {
+    "how_ar": "مجموع تقديرات الأحياء.",
+    "how_en": "Sum of the district estimates.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "osm-stops",
+    "osm-buildings",
+    "hcp-rgph-2014",
+    "hcp-rgph-2024"
+   ]
+  },
+  "VAR_POP_TOTAL": {
+   "area": {
+    "how_ar": "السكان القانونيون كما نشرتهم المندوبية السامية للتخطيط لكل مقاطعة أو جماعة في تعدادي 2014 و2024، مأخوذون كما هم. لا تخصيص بشبكة ولا تقدير.",
+    "how_en": "The legal population published by the HCP for each arrondissement or commune in the 2014 and 2024 censuses, taken unchanged. No grid allocation and no estimation.",
+    "origin": "published"
+   },
+   "city": {
+    "how_ar": "مجموع الأحياء العشرة المعروضة؛ الإطار هو المنطقة الحضرية لمراكش كما يعرفها هذا السجل، لا العمالة بكاملها (1,571,580 نسمة سنة 2024).",
+    "how_en": "Sum of the ten districts shown; the frame is the Marrakech urban area as this registry defines it, not the whole prefecture (1,571,580 people in 2024).",
+    "origin": "computed"
+   },
+   "inputs": [
+    "hcp-rgph-2014",
+    "hcp-rgph-2024"
+   ]
+  },
+  "VAR_URBAN_AREA_SQKM": {
+   "area": {
+    "how_ar": "المساحة الجيوديسية لمحيط الحي في خريطة الشارع المفتوحة. الحدود بيانات مجتمعية لا ملف رسمي، لذا القيمة مقدرة.",
+    "how_en": "Geodesic area of the district perimeter in OpenStreetMap. The boundaries are community data, not an official file, so the value is estimated.",
+    "origin": "computed"
+   },
+   "city": {
+    "how_ar": "مجموع مساحات الأحياء.",
+    "how_en": "Sum of the district areas.",
+    "origin": "computed"
+   },
+   "inputs": [
+    "osm-boundaries"
+   ]
+  }
+ }
+}

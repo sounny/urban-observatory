@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Sidi Ibrahim","kind":"station"},"geometry":{"type":"Point","coordinates":[-8.02273,31.70529]}},{"type":"Feature","properties":{"name":"Marrakech","kind":"station"},"geometry":{"type":"Point","coordinates":[-8.01768,31.63043]}}]}

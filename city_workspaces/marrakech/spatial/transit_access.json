@@ -1,0 +1,86 @@
+{
+  "indicator_variable": "VAR_POP_PT_ACCESS",
+  "method": {
+    "standard": "SDG 11.2.1 (UN-Habitat): population within 500 m of low-capacity (bus, tram) or 1,000 m of high-capacity (metro, rail, ferry) public transport",
+    "distance": "straight-line (Euclidean) from building centroid to stop \u2014 the official method uses the walking network",
+    "population_weighting": "district population distributed over its buildings by volume (footprint area \u00d7 height, OpenStreetMap); residential use is not distinguished",
+    "stops": "OpenStreetMap via OpenFreeMap vector tiles (z14), today's network applied to every year",
+    "quality": "estimated"
+  },
+  "stops": {
+    "bus": 894,
+    "rail": 2
+  },
+  "districts": {
+    "MK0103": {
+      "share": 0.3203,
+      "share_low_capacity": 0.3203,
+      "share_high_capacity": 0.0,
+      "buildings": 9156,
+      "volume_m3": 12482593
+    },
+    "MK0105": {
+      "share": 0.8512,
+      "share_low_capacity": 0.8484,
+      "share_high_capacity": 0.1378,
+      "buildings": 14441,
+      "volume_m3": 26520596
+    },
+    "MK0107": {
+      "share": 0.9658,
+      "share_low_capacity": 0.9658,
+      "share_high_capacity": 0.0,
+      "buildings": 8111,
+      "volume_m3": 5813143
+    },
+    "MK0109": {
+      "share": 0.8568,
+      "share_low_capacity": 0.8568,
+      "share_high_capacity": 0.0012,
+      "buildings": 32146,
+      "volume_m3": 44728653
+    },
+    "MK0111": {
+      "share": 0.5342,
+      "share_low_capacity": 0.5342,
+      "share_high_capacity": 0.0,
+      "buildings": 5577,
+      "volume_m3": 5222989
+    },
+    "MK0101": {
+      "share": 0.5215,
+      "share_low_capacity": 0.5215,
+      "share_high_capacity": 0.0,
+      "buildings": 1757,
+      "volume_m3": 3062032
+    },
+    "MK0303": {
+      "share": 0.4764,
+      "share_low_capacity": 0.4764,
+      "share_high_capacity": 0.0,
+      "buildings": 3312,
+      "volume_m3": 3335320
+    },
+    "MK0207": {
+      "share": 0.4969,
+      "share_low_capacity": 0.4134,
+      "share_high_capacity": 0.1236,
+      "buildings": 6230,
+      "volume_m3": 5260487
+    },
+    "MK0707": {
+      "share": 0.3949,
+      "share_low_capacity": 0.3949,
+      "share_high_capacity": 0.0,
+      "buildings": 16321,
+      "volume_m3": 16623791
+    },
+    "MK0113": {
+      "share": 0.3493,
+      "share_low_capacity": 0.3493,
+      "share_high_capacity": 0.0,
+      "buildings": 16891,
+      "volume_m3": 16276348
+    }
+  }
+}
