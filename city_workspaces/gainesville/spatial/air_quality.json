@@ -1,0 +1,35 @@
+{
+  "method": "Area-weighted mean of ACAG SatPM2.5 V6.GL.03 annual PM2.5 (0.01\u00b0 grid) over each district",
+  "source": "https://www.satpm.org/v6-gl-03 (Registry of Open Data on AWS, bucket satpmdata)",
+  "unit": "ug_m3",
+  "districts": {
+    "GA25175": {
+      "2021": 6.89,
+      "2023": 7.92
+    },
+    "GA00375": {
+      "2021": 6.42,
+      "2023": 7.47
+    },
+    "GA48200": {
+      "2021": 6.29,
+      "2023": 7.3
+    },
+    "GA30525": {
+      "2021": 6.18,
+      "2023": 7.34
+    },
+    "GA77825": {
+      "2021": 6.16,
+      "2023": 7.28
+    },
+    "GAR001": {
+      "2021": 6.38,
+      "2023": 7.21
+    },
+    "GAR075": {
+      "2021": 6.7,
+      "2023": 7.74
+    }
+  }
+}
