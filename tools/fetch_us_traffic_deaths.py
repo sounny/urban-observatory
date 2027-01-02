@@ -54,7 +54,7 @@ def main():
     city_id = sys.argv[1]
     cfg = METROS[city_id]
     state = cfg["state"]
-    counties = {g[-3:] for g in cfg["counties"]}   # FARS COUNTY is the 3-digit county code
+    counties = {int(g[-3:]) for g in cfg["counties"]}   # FARS COUNTY is the county code, unpadded ("1", not "001")
     out = ROOT / "city_workspaces" / city_id / "city_values.csv"
     deaths = {}
     for year in YEARS:
@@ -62,7 +62,7 @@ def main():
         for r in accident_rows(year):
             fatals = int(r["FATALS"])
             national += fatals
-            if r["STATE"] == state and r["COUNTY"] in counties:
+            if r["STATE"] == state and int(r["COUNTY"]) in counties:
                 total += fatals
         if year == "2023":
             assert national == NATIONAL_2023, f"FARS 2023 national total {national} != {NATIONAL_2023}"

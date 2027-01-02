@@ -608,6 +608,28 @@ def load_strasbourg_kehl_districts():
     return areas, rows
 
 
+def polygonal_geometry(geom):
+    """The polygonal parts of a geometry, as a Polygon or MultiPolygon. The US
+    metro builder's remainder subtraction can leave a GeometryCollection of
+    polygons plus zero-area boundary slivers (LineStrings); the app's engines
+    draw polygons only, so the slivers are dropped here (they carry no area,
+    so district areas and values are unaffected)."""
+    if not geom or geom.get("type") in ("Polygon", "MultiPolygon"):
+        return geom
+    if geom.get("type") == "GeometryCollection":
+        polys = []
+        for part in geom.get("geometries", []):
+            if part.get("type") == "Polygon":
+                polys.append(part["coordinates"])
+            elif part.get("type") == "MultiPolygon":
+                polys.extend(part["coordinates"])
+        if len(polys) == 1:
+            return {"type": "Polygon", "coordinates": polys[0]}
+        if polys:
+            return {"type": "MultiPolygon", "coordinates": polys}
+    return geom
+
+
 def load_districts(city_id, filename="districts.geojson"):
     """Districts (areas) + per-district values for a city whose fetch script writes
     city_workspaces/<id>/spatial/boundaries/<filename> and district_values.csv in the
@@ -617,6 +639,8 @@ def load_districts(city_id, filename="districts.geojson"):
     if not geo_path.exists():
         raise SystemExit(f"{city_id} boundaries are missing. Run its fetch script first.")
     geo = json.loads(geo_path.read_text(encoding="utf-8"))
+    for f in geo["features"]:
+        f["geometry"] = polygonal_geometry(f.get("geometry"))
     areas = [
         {
             "id": f["properties"]["id"],

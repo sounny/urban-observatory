@@ -25,6 +25,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from shapely import clip_by_rect
 from shapely.geometry import shape, box, Polygon, LineString
 from shapely.ops import unary_union, linemerge, transform
 
@@ -33,6 +34,34 @@ from fetch_city_layers import CITIES, ROOT, CACHE, Z, TILEJSON, get, load_tile, 
 ROAD_CLASS = {"motorway": 0, "trunk": 0, "primary": 1, "secondary": 2, "tertiary": 3, "minor": 4}
 MIN_WATER_M2 = 150
 MIN_GREEN_M2 = 1500
+
+
+def chunked_union(geoms, chunk=20000):
+    """unary_union in batches, then union the partial results.
+
+    Same final geometry as one big unary_union, but the single call is
+    superlinear on a whole metro's worth of segments (DFW's minor-road
+    network sat in one GEOS call for 15+ minutes without finishing);
+    batched partial unions keep each overlay small.
+    """
+    geoms = list(geoms)
+    if len(geoms) <= chunk:
+        return unary_union(geoms)
+    partials = [unary_union(geoms[i:i + chunk]) for i in range(0, len(geoms), chunk)]
+    return unary_union(partials)
+
+
+def simplify_merged(geom, tol):
+    """geom.simplify(tol), switching to plain Douglas-Peucker for very large
+    collections: GEOS's topology-preserving simplifier stalls for minutes on
+    a metro-scale MultiLineString (DFW minor roads: 333k components, plain DP
+    takes 0.4 s where TP did not finish in 120 s). At these ~1 m tolerances
+    the two are indistinguishable in the rendered twin. Small geometries keep
+    the original topology-preserving behaviour."""
+    n = len(geom.geoms) if hasattr(geom, "geoms") else 1
+    if n > 50000:
+        return geom.simplify(tol, preserve_topology=False)
+    return geom.simplify(tol)
 
 
 def main():
@@ -51,7 +80,9 @@ def main():
     roads = defaultdict(list)
     water, green = [], defaultdict(list)
 
-    for tx, ty in tiles:
+    for n, (tx, ty) in enumerate(tiles):
+        if n % 500 == 0:
+            print(f"  tile {n}/{len(tiles)}", flush=True)
         d = load_tile(template, tx, ty)
 
         def ll(geom, layer):
@@ -80,14 +111,20 @@ def main():
     # roads: merge tile pieces per class so lines run continuously
     rows = []
     for (cls, bridge), segs in sorted(roads.items()):
-        merged = linemerge(unary_union(segs)).intersection(clip).simplify(0.00001)
+        print(f"  roads class {cls} bridge {bridge}: {len(segs)} segments", flush=True)
+        unioned = chunked_union(segs)
+        # shapely's linemerge rejects a lone LineString (a class with one segment)
+        merged_line = unioned if unioned.geom_type == "LineString" else linemerge(unioned)
+        # clip is an axis-aligned box; clip_by_rect gives the same clipped
+        # geometry as intersection(clip) without the full GEOS overlay.
+        merged = simplify_merged(clip_by_rect(merged_line, *clip.bounds), 0.00001)
         for ln in (merged.geoms if hasattr(merged, "geoms") else [merged]):
             if isinstance(ln, LineString) and len(ln.coords) >= 2:
                 rows.append([cls, 1 if bridge else 0, q(ln.coords)])
     (twin / "roads.json").write_text(json.dumps({"o": [lon0, lat0o], "r": rows}, separators=(",", ":")), encoding="utf-8")
 
     def polys(geoms, min_m2, tol):
-        merged = unary_union(geoms).intersection(clip).simplify(tol)
+        merged = simplify_merged(clip_by_rect(chunked_union(geoms), *clip.bounds), tol)
         out = []
         for g in (merged.geoms if hasattr(merged, "geoms") else [merged]):
             if isinstance(g, Polygon) and not g.is_empty and m2(g, lat0) >= min_m2:

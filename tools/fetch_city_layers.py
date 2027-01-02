@@ -154,13 +154,20 @@ def main():
     template = json.loads(get(TILEJSON))["tiles"][0]
     tiles = city_tiles(city)
     print(f"{city_id}: {len(scoped)} of {len(districts)} districts in scope, {len(tiles)} tiles at z{Z}")
-    with ThreadPoolExecutor(8) as pool:
-        decoded = list(pool.map(lambda t: (t, load_tile(template, *t)), tiles))
+
+    def decoded_tiles():
+        # Stream tiles in bounded chunks: decoding a whole metro's tiles at
+        # once (DFW is thousands of tiles) exhausts memory, while the per-tile
+        # extraction below only ever needs one tile's decoded data at a time.
+        with ThreadPoolExecutor(8) as pool:
+            for i in range(0, len(tiles), 32):
+                chunk = tiles[i:i + 32]
+                yield from pool.map(lambda t: (t, load_tile(template, *t)), chunk)
 
     parks, lines, stations = [], defaultdict(list), {}
     buildings = defaultdict(list)
 
-    for (tx, ty), d in decoded:
+    for (tx, ty), d in decoded_tiles():
         def ll(geom, layer):
             ext = d[layer].get("extent", 4096)
             return transform(lambda x, y, z=None: tile_to_lonlat(x, y, tx, ty, ext), shape(geom))
@@ -210,7 +217,9 @@ def main():
 
     feats = []
     for (kind, tunnel), segs in sorted(lines.items()):
-        ml = linemerge(unary_union(segs)).simplify(0.00003)
+        unioned = unary_union(segs)
+        # shapely's linemerge rejects a lone LineString (a class with one segment)
+        ml = (unioned if unioned.geom_type == "LineString" else linemerge(unioned)).simplify(0.00003)
         ml = ml.intersection(city.buffer(0.01))
         if ml.is_empty:
             continue

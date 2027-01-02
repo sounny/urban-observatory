@@ -195,6 +195,15 @@ class TestCatalog(unittest.TestCase):
                 else:
                     self.assertTrue((APP_DIR / url).is_file(), f"{c['id']}: {key} -> {url} missing")
 
+    def test_seed_area_geometries_are_polygonal(self):
+        # the engines draw polygons only: a GeometryCollection left over from a
+        # boundary difference (polygons plus zero-area slivers) breaks the twin
+        for city in self.seed["cities"]:
+            with self.subTest(city=city["id"]):
+                fc = json.loads((APP_DIR / city["geo"]["areas_url"]).read_text(encoding="utf-8"))
+                for feature in fc["features"]:
+                    self.assertIn(feature["geometry"]["type"], ("Polygon", "MultiPolygon"))
+
     def test_city_only_values_match_their_workspace_file(self):
         """Figures that exist for a city only (city_values.csv, e.g. road
         traffic deaths) reach the seed's city values unchanged."""
